@@ -729,12 +729,21 @@ nav{gap:19px}nav a{padding:31px 0 25px;border-bottom:3px solid transparent}nav a
 </style><style>
 .workshop-first{scroll-margin-top:90px;background:#eee3df;color:#10254A;padding:38px 0 42px;border-bottom:1px solid rgba(16,37,74,.14)}
 .workshop-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,60px)}
-.workshop-photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.workshop-photo{display:block;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:center 58%}
 @media(max-width:760px){.workshop-layout{grid-template-columns:1fr}.workshop-photo{max-width:420px}}
 .workshop-first h1{font:400 clamp(42px,6vw,68px)/1 Georgia,serif;letter-spacing:-.035em;margin:10px 0 14px;color:#10254A}
 .workshop-first p{font:16px/1.55 Arial,sans-serif;max-width:700px;margin:0 0 15px;color:#434b59}
 .workshop-first .workshop-label{font:800 11px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7A1E2E}
 .workshop-first .workshop-button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:14px 22px;background:#10254A;color:#fff;font:800 14px Arial,sans-serif;text-decoration:none}
+.workshop-feedback{margin:18px 0;padding-left:16px;border-left:3px solid var(--burgundy)}
+.workshop-feedback blockquote{margin:0;font:400 22px/1.4 Georgia,serif}
+.workshop-feedback figcaption{margin-top:7px;font-size:14px;color:#434b59}
+.workshop-booking-title{font:400 clamp(24px,3vw,32px)/1.15 Georgia,serif;margin:24px 0 12px}
+.workshop-actions{display:flex;flex-wrap:wrap;gap:10px}
+.workshop-first .workshop-button{text-align:center;line-height:1.4}
+.workshop-first .workshop-button-secondary{background:transparent;color:#10254A;border:1px solid #10254A}
+.workshop-first .workshop-community{margin-top:16px}
+.workshop-community a{text-decoration:underline;text-underline-offset:.15em}
 @media(max-width:560px){.workshop-first{padding:25px 0 29px}.workshop-first h1{font-size:42px;margin:8px 0 10px}.workshop-first p{font-size:15px;line-height:1.4;margin-bottom:12px}}
 </style></head>
 <body>
@@ -758,15 +767,23 @@ nav{gap:19px}nav a{padding:31px 0 25px;border-bottom:3px solid transparent}nav a
 <section class="workshop-first" id="workshop" aria-labelledby="workshop-title">
  <div class="wrap workshop-layout">
  <div>
-  <div class="workshop-label">Free in-person workshop</div>
+  <div class="workshop-label">Past EmpowerED Minds Circle workshop</div>
   <h1 id="workshop-title">Your Emotions Are Not Your Identity</h1>
-  <p>Join Sofia to explore how to make sense of what you’re feeling without letting it define who you are.</p>
-  <p><strong><time datetime="2026-11-27T11:00:00+00:00">Friday 27 November 2026 at 11 am</time>–12 pm · St James’ Centre</strong><br>Malcolm Street, Derby, DE23 8LU</p>
-  <p>Booking is optional. Letting us know in advance helps us plan for numbers and gives us an idea of who’s interested. If you’re only just hearing about it, feel free to pop by on the day.</p>
-  <p><a class="workshop-button" href="mailto:empoweredbysofia@gmail.com?subject=Booking%20request%3A%20Your%20Emotions%20Are%20Not%20Your%20Identity%20(27%20November)&amp;body=Hi%20Sofia%2C%0A%0AI'd%20like%20to%20request%20a%20free%20place%20at%20Your%20Emotions%20Are%20Not%20Your%20Identity%20on%20Friday%2027%20November%20at%2011am%20at%20St%20James%20Centre.%0A%0AMy%20name%3A%0A%0AThank%20you!">Let Sofia know you’re coming</a></p>
-  <p>Led by Sofia Iqbal, co-founder of Spark &amp; Spectrum CIC. <a href="https://www.sparkandspectrum.org.uk/whats-on.html#st-james-workshop"><u>View the workshop poster on Spark &amp; Spectrum</u></a>.</p>
+  <p><strong>St James’ Centre, Derby · <time datetime="2026-11-27">27 November 2026</time></strong></p>
+  <figure class="workshop-feedback">
+   <blockquote>“The feedback was positive, and those who took part really enjoyed the workshop.”</blockquote>
+   <figcaption>Feedback from the workshop host</figcaption>
+  </figure>
+  <p>What changes when you say ‘I’m feeling overwhelmed’ instead of ‘I can’t cope’? At St James’ Centre, Sofia used an ‘emotional weather’ activity to help the group put words to what they were feeling.</p>
+  <p>Sofia Iqbal led this free workshop through Spark &amp; Spectrum CIC.</p>
+  <h2 class="workshop-booking-title">Bring the Circle to your school, university or organisation</h2>
+  <div class="workshop-actions">
+   <a class="workshop-button" href="mailto:sparkandspectrumcic@gmail.com?subject=Free%20EmpowerED%20Minds%20Circle%20taster%20enquiry">Enquire about a free Spark &amp; Spectrum CIC taster</a>
+   <a class="workshop-button workshop-button-secondary" href="mailto:empoweredbysofia@gmail.com?subject=Paid%20EmpowerED%20Minds%20Circle%20six-session%20programme%20enquiry">Ask Sofia about the paid six-session programme</a>
+  </div>
+  <p class="workshop-community">Looking to join as an individual? <a href="https://www.sparkandspectrum.org.uk/programmes.html#empowered-minds-circle">Explore free community Circle sessions through Spark &amp; Spectrum CIC</a>.</p>
  </div>
- <img class="workshop-photo" src="assets/university-speaking.webp" alt="Sofia Iqbal speaking at the University of Derby" width="1024" height="1024" decoding="async">
+ <img class="workshop-photo" src="assets/st-james-empowered-minds-workshop.webp" alt="Sofia Iqbal leading the EmpowerED Minds Circle workshop at St James’ Centre in Derby" width="850" height="1133" decoding="async">
  </div>
 </section>
 <section class="gateway-home" aria-labelledby="home-title">
