@@ -224,3 +224,55 @@
 .hero-all-topics {font-size:.82rem;color:var(--burgundy);font-weight:750;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
 .hero-all-topics:hover {color:var(--navy)}
 @media(max-width:370px) {.hero-path-actions {gap:8px}.hero-all-topics{font-size:.76rem}.hero-next{font-size:.93rem;padding-inline:10px}}
+
+/* The message comes first; the choice panel is the primary interactive destination. */
+.landing-hero-inner {padding-block:28px}
+.landing-hero-content {width:61%;max-width:675px}
+.landing-hero .eyebrow {margin-bottom:12px}
+.landing-hero h1 {font-size:clamp(2.75rem,4.5vw,3.9rem);line-height:1.06;margin-bottom:7px}
+.landing-hero h1 em {font-style:italic;color:#ffdfc0}
+.landing-hero-content .hero-tagline {font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.15rem,1.65vw,1.45rem);font-weight:400;line-height:1.3;color:#e4d4c2;max-width:100%;margin:0 0 13px}
+.landing-hero-content .hero-message,.landing-hero-content .hero-personal {max-width:615px;font-size:clamp(.98rem,1.14vw,1.04rem);line-height:1.5}
+.landing-hero-content .hero-personal {margin-top:10px}
+.hero-personal strong {font-weight:700;color:#fff}
+.hero-start {width:100%;max-width:none;margin-top:17px;padding:17px 19px 14px}
+.hero-start h2 {font-size:clamp(1.8rem,2.5vw,2.28rem);margin-bottom:7px}
+.hero-start p {max-width:none;font-size:.9rem}
+.hero-chips {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.hero-chips button {min-height:40px;padding:7px 8px;border-radius:5px;text-align:center;line-height:1.2;white-space:normal}
+.hero-chips button[aria-pressed="true"] {box-shadow:inset 0 0 0 1px var(--burgundy)}
+.hero-path-actions {gap:16px}
+.hero-next {min-height:46px;padding:9px 14px}
+.hero-privacy {margin-top:7px}
+.feedback-banner {border-top:1px solid #ffffff1f}
+.feedback-content {padding-block:30px}
+.feedback-copy h2 {margin-bottom:12px}
+.landing-offers {padding:28px 0 32px;background:var(--paper)}
+.offer-heading p {font-size:.95rem;margin-top:7px;line-height:1.5}
+.landing-card,.landing-card:hover {transform:none;box-shadow:none;cursor:default;border-color:var(--line)}
+.landing-card-body {padding-bottom:18px}
+.offer-journey {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;margin:19px 0 0}
+.offer-journey .button {gap:12px}
+.offer-journey p {font-size:.88rem;line-height:1.4;max-width:400px}
+@media(max-width:950px) and (min-width:681px) {
+ .landing-hero-content {width:65%}
+ .hero-chips {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .landing-hero h1 {font-size:clamp(2.6rem,5vw,3.5rem)}
+ .hero-start {padding:14px 15px 12px}
+}
+@media(max-width:680px) {
+ .landing-hero-content {width:100%;max-width:none}
+ .landing-hero-inner {padding-block:19px 23px}
+ .landing-hero h1 {font-size:clamp(2.55rem,9.6vw,3.55rem);line-height:1.02}
+ .landing-hero-content .hero-tagline {font-size:1.14rem;margin-bottom:10px}
+ .landing-hero-content .hero-message,.landing-hero-content .hero-personal {font-size:.94rem;line-height:1.45}
+ .landing-hero-content .hero-personal {margin-top:9px}
+ .hero-start {margin-top:15px;padding:15px}
+ .hero-start h2 {font-size:1.72rem}
+ .hero-start p {font-size:.87rem}
+ .hero-chips {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .hero-chips button {font-size:.82rem;min-height:39px}
+ .offer-journey {align-items:flex-start;justify-content:flex-start;gap:9px}
+ .offer-journey .button {width:100%}
+ .feedback-content {padding-block:22px}
+}
