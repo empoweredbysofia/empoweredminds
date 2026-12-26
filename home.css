@@ -276,3 +276,89 @@
  .offer-journey .button {width:100%}
  .feedback-content {padding-block:22px}
 }
+
+/* A broad reading surface and a low, wide choice panel; photos keep their source proportions. */
+.landing-hero-inner {width:min(1360px,calc(100% - 72px));padding-block:29px}
+.landing-hero-content {width:67%;max-width:900px}
+.landing-hero h1 {font-size:clamp(2.75rem,4.15vw,3.9rem);line-height:1.06;margin-bottom:7px}
+.landing-hero-content .hero-tagline {margin-bottom:15px}
+.landing-hero-content .hero-message,
+.landing-hero-content .hero-personal {max-width:none;font-size:clamp(1rem,1.1vw,1.075rem);line-height:1.5}
+.landing-hero-content .hero-personal {margin-top:11px}
+.landing-hero-content .hero-message strong,
+.landing-hero-content .hero-personal strong {font-weight:700;color:#ffdfc0}
+.landing-hero-photo {width:min(50%,740px);height:100%}
+.landing-hero-photo img {object-fit:cover;object-position:50% 42%}
+.landing-hero::after {display:none}
+.landing-hero-photo::after {content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#10254a 0%,rgba(16,37,74,.98) 14%,rgba(16,37,74,.92) 32%,rgba(16,37,74,.65) 43%,rgba(16,37,74,.16) 54%,transparent 64%)}
+.landing-hero-photo figcaption {z-index:1;max-width:100%;font-size:.76rem}
+.hero-start {width:100%;max-width:none;margin-top:19px;padding:17px 20px 15px}
+.hero-chips {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.hero-chips button {min-height:43px;font-size:.88rem;padding:8px 10px}
+.hero-start p {max-width:none}
+.hero-path-actions {gap:20px}
+.hero-path-actions .hero-next {min-height:46px}
+.hero-privacy {margin-top:8px}
+
+/* Crop around the people, not the empty walls or tables. */
+.feedback-photo {width:min(43%,650px)}
+.feedback-photo img {object-fit:cover;object-position:50% 31%}
+.feedback-banner::after {background:linear-gradient(90deg,transparent 0%,#10254a12 22%,#10254a55 31%,#10254ae8 40%,#10254a 48%)}
+.feedback-content {min-height:250px;align-items:center}
+.feedback-copy {width:64%;max-width:790px}
+.card-visual {height:auto;aspect-ratio:16/9;min-height:0}
+.card-visual .talk-image {object-position:50% 35%}
+.card-visual .sessions-image {object-position:50% 23%}
+.mini-photo img {aspect-ratio:4/3;height:auto;object-fit:cover}
+.mini-photo:nth-child(1) img {object-position:50% 17%}
+.mini-photo:nth-child(2) img {object-position:50% 12%}
+.mini-photo:nth-child(3) img {object-position:50% 37%}
+
+@media (min-width:821px) and (max-width:1100px) {
+ .landing-hero-inner {width:calc(100% - 48px);padding-block:25px}
+ .landing-hero-content {width:70%}
+ .landing-hero-photo {width:47%}
+ .landing-hero h1 {font-size:clamp(2.5rem,4.7vw,3.25rem)}
+ .hero-start {padding:14px 16px 13px}
+ .hero-chips button {font-size:.82rem;padding:7px 5px}
+ .hero-path-actions {gap:13px}
+}
+@media (max-width:820px) {
+ .landing-hero {display:flex;flex-direction:column;align-items:stretch;min-height:0}
+ .landing-hero-photo {position:relative;inset:auto;width:100%;height:clamp(205px,45vw,330px);overflow:hidden;isolation:isolate}
+ .landing-hero-photo img {object-position:50% 42%}
+ .landing-hero-photo::after {background:linear-gradient(90deg,#10254a86 0%,#10254a32 28%,transparent 53%)}
+ .landing-hero-photo figcaption {max-width:100%;font-size:.72rem}
+ .landing-hero-inner {width:calc(100% - 40px);padding-block:22px 25px}
+ .landing-hero-content {width:100%;max-width:none}
+ .landing-hero h1 {font-size:clamp(2.5rem,6vw,3.5rem)}
+ .landing-hero-content .hero-message,.landing-hero-content .hero-personal {font-size:1rem;line-height:1.5}
+ .hero-start {margin-top:17px;padding:15px 17px}
+ .hero-path-actions {gap:13px}
+ .hero-chips {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .feedback-photo {width:100%;height:clamp(195px,40vw,270px)}
+ .feedback-photo img {object-position:50% 31%}
+ .feedback-content {min-height:0}
+ .feedback-copy {width:100%;max-width:none}
+ .feedback-banner {display:flex;flex-direction:column}
+ .feedback-photo {position:relative;inset:auto}
+ .feedback-banner::after {display:none}
+}
+@media (max-width:570px) {
+ .landing-hero-inner {width:calc(100% - 32px);padding-block:19px 23px}
+ .landing-hero h1 {font-size:clamp(2.35rem,9.5vw,3.45rem)}
+ .landing-hero-photo {height:clamp(185px,55vw,260px)}
+ .landing-hero-content .hero-tagline {margin-bottom:12px}
+ .landing-hero-content .hero-message,.landing-hero-content .hero-personal {font-size:.96rem}
+ .hero-start {padding:15px 13px}
+ .hero-chips {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .hero-chips button {font-size:.84rem;min-height:43px}
+ .hero-path-actions {gap:10px}
+ .hero-next {font-size:.93rem}
+ .feedback-photo {height:195px}
+ .card-visual {height:100%;min-height:150px;aspect-ratio:auto}
+ .mini-photo img {aspect-ratio:3/4}
+}
+@media (min-width:571px) and (max-width:680px) {
+ .card-visual {height:100%;min-height:150px;aspect-ratio:auto}
+}
