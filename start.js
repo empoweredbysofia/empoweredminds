@@ -18,6 +18,44 @@
    if(items.length===2)return items.join(' and ');
    const first=items.slice(0,3);return first.slice(0,-1).join(', ')+', and '+first[first.length-1]+(items.length>3?', together with the other themes you chose':'');
   };
+  const dialog=document.getElementById('start-here'),nextButton=document.getElementById('show-next-step'),context=document.getElementById('step2-context');
+  const panels=[...dialog.querySelectorAll('[data-finder-step]')],dots=[...dialog.querySelectorAll('[data-step-dot]')];
+  let lastTrigger=null;
+  const showStep=step=>{
+   if(step===3&&nextButton.disabled)step=2;
+   panels.forEach(el=>el.hidden=Number(el.dataset.finderStep)!==step);
+   dots.forEach(el=>{
+    const n=Number(el.dataset.stepDot);el.classList.toggle('active',n===step);el.classList.toggle('complete',n<step);
+    if(n===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+   });
+   const heading=document.getElementById(['','step1-title','step2-title','route-title'][step]);
+   dialog.scrollTop=0;heading?.focus({preventScroll:true});
+  };
+  const open=trigger=>{
+   if(dialog.open)return;
+   lastTrigger=trigger||document.activeElement;
+   if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+   showStep(1);
+  };
+  const close=()=>{if(typeof dialog.close==='function')dialog.close();else{dialog.removeAttribute('open');onClose()}};
+  const onClose=()=>{
+   if(location.hash==='#start-here')history.replaceState(null,'',location.pathname+location.search);
+   if(lastTrigger?.isConnected)lastTrigger.focus({preventScroll:true});
+  };
+  dialog.addEventListener('close',onClose);
+  dialog.addEventListener('click',event=>{
+   const button=event.target.closest('button');
+   if(!button)return;
+   if(button.hasAttribute('data-finder-close'))close();
+   else if(button.dataset.finderNext&&!button.disabled){render();showStep(Number(button.dataset.finderNext))}
+   else if(button.dataset.finderBack)showStep(Number(button.dataset.finderBack));
+  });
+  document.addEventListener('click',event=>{
+   const opener=event.target.closest('a[data-open-finder],a[href="index.html#start-here"],a[href="#start-here"]');
+   if(!opener||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();open(opener);
+  });
+  window.addEventListener('hashchange',()=>{if(location.hash==='#start-here')open()});
   const render=()=>{
    otherField.hidden=!other.checked;otherInput.disabled=!other.checked;
    const picked=finder.querySelector('input[name="help"]:checked')?.value||'',route=routes[picked];
@@ -25,6 +63,8 @@
    const chosen=[...finder.querySelectorAll('input[name="feeling"]:checked')].map(el=>el.value==='other'?(otherText?'“'+otherText+'”':'the other experience you want to explore'):topics[el.value]).filter(Boolean);
    const selected=formatTopics(chosen);
    const region=finder.querySelector('#finder-region').value;
+   nextButton.disabled=!route;
+   context.textContent=selected?'Thinking about '+selected+', how would you like to explore this?':'Choose the next step that feels right for you.';
    result.classList.toggle('finder-result-initial',!route);actions.hidden=!route;
    if(!route){
     label.textContent='Your next step';title.textContent="It's okay to start where you are.";
@@ -44,7 +84,8 @@
    }
    locationNote.hidden=!geographic;locationNote.textContent=geographic;
   };
-  finder.addEventListener('change',render);finder.addEventListener('submit',event=>event.preventDefault());render();
+  finder.addEventListener('change',render);otherInput.addEventListener('input',render);finder.addEventListener('submit',event=>event.preventDefault());render();
+  if(location.hash==='#start-here')open();
  }
  const form=document.getElementById('updates-form');
  if(form){
