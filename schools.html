@@ -99,8 +99,12 @@ img{max-width:100%}
 </style>
 
 <link rel="stylesheet" href="navigation.css?v=20260903-2">
-<script src="navigation.js?v=20260902-2" defer></script>
-</head><body>
+<script src="navigation.js?v=20261226" defer></script>
+<style id="portrait-photo-fix">
+.placeholder,.flag-img,.offer-img{height:auto!important;min-height:0!important;aspect-ratio:4/5;align-self:center;overflow:hidden}
+.placeholder img,.flag-img img,.offer-img img{width:100%;height:100%;object-fit:cover;object-position:50% 5%!important}
+@media(max-width:900px){.placeholder,.flag-img,.offer-img{width:100%;max-width:520px;margin-inline:auto;aspect-ratio:4/5}}
+</style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">Empower<b>ED</b> Minds™<small>by Sofia</small></a><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav><a href="individuals.html">Individuals</a><a href="schools.html">Schools</a><a href="communities.html">Communities</a><a href="programmes.html">Programmes</a><a href="speaking.html">Speaking</a><a href="commission.html">Commission / Book</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div><div class="k">EmpowerED Minds for Schools</div><h1>Support that helps students <em>understand themselves.</em></h1><p>Targeted programmes for schools that move beyond behaviour alone and create space for confidence, emotional awareness, neurodivergent understanding and meaningful personal development.</p><div class="actions"><a class="btn primary" href="#programmes">Explore school programmes</a><a class="btn" href="#enquire">Enquire for your school</a></div></div><div class="placeholder"><img class="real-photo" src="assets/facilitation-1.webp" alt="Facilitated school and group workshop" width="1242" height="2208" loading="eager" decoding="async" fetchpriority="high"></div></div></section>
@@ -119,3 +123,4 @@ img{max-width:100%}
 </main><footer><div class="wrap foot"><span>© 2026 EmpowerED Minds by Sofia</span><span>Understanding always comes before change.</span></div></footer>
 <script>document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));</script>
 </body></html>
+
