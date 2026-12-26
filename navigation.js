@@ -27,7 +27,7 @@ if(details[current])trail+='<a href="programmes.html">Programmes</a><span aria-h
 else trail+='<span class="em-current" aria-current="page">'+(pages[current]||document.title.split('|')[0].trim())+'</span>';
 path.innerHTML='<nav class="em-path" aria-label="Breadcrumb">'+trail+'</nav>';main.parentNode.insertBefore(path,main)}
 const onPage={
- 'empowered-minds-circle.html':[['participant-feedback','Previous in-person work']],
+ 'empowered-minds-circle.html':[['participant-feedback','Free sessions and learning']],
  'from-survival-to-self.html':[['is-this-you','Is this you?'],['feedback','Testimonials'],['programme','Programme'],['how-to-join','How to join'],['sofia','About Sofia'],['join','Join']],
  'late2adhd.html':[['about','Is this you?'],['format','Format'],['programme','Six weeks']],
  'girl-code-compass.html':[['challenge','The challenge'],['how','How it works'],['outcomes','Outcomes'],['pricing','Pricing'],['faq','FAQs'],['contact','Enquire']],

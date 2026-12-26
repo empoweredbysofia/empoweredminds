@@ -222,3 +222,59 @@ section {padding:clamp(55px,7vw,96px) 0}
  .session-action .button{width:100%}
  .conversation-photo{max-width:420px;margin-inline:auto;width:100%}
 }
+
+/* Homepage: a compact opening, followed by the guided starting point. */
+.compact-home-hero {padding:clamp(30px,4vw,52px) 0}
+.compact-home-hero h1 {font-size:clamp(2.8rem,4.3vw,4.1rem);margin-bottom:16px}
+.compact-home-hero .hero-grid {gap:clamp(24px,4vw,60px);grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.compact-home-hero .actions {margin-top:20px}
+.landscape-hero img {width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 51%}
+.landscape-hero figcaption {padding:11px 15px}
+.guided-start {padding-top:clamp(34px,4vw,56px);border-top:1px solid var(--line)}
+.guided-start .section-head {margin-bottom:26px}
+.guided-start .finder-grid {gap:clamp(20px,4vw,48px)}
+.guided-start .finder-location {padding-top:20px;border-top:1px solid var(--line);margin-top:22px}
+.guided-start .finder-location select {margin-top:10px}
+.guided-start .privacy-note {margin-top:12px;color:var(--muted);font-size:.83rem;line-height:1.45}
+.other-feeling-field {margin-top:14px}
+.other-feeling-field[hidden] {display:none!important}
+.other-feeling-field label {display:block;font-size:.94rem;font-weight:700;margin-bottom:7px;color:var(--navy)}
+.other-feeling-field input[type="text"],#update-town {width:100%;min-height:45px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 12px;color:var(--navy);font:inherit}
+.other-feeling-field input:focus-visible {outline:3px solid var(--rust);outline-offset:3px}
+.other-feeling-field .field-hint {margin-top:6px}
+.finder-result-initial {border-color:var(--line);border-left-color:var(--line);background:var(--paper)}
+.finder-result .result-topic {font-weight:500;line-height:1.55;color:var(--ink)}
+.in-person-option {margin-top:16px}
+.form-field .field-hint+select {margin-top:10px}
+
+/* Wide images are presented as backdrops, with a caption on a dark lower overlay. */
+.photo-backdrop {position:relative;isolation:isolate;margin:0;background:var(--navy);overflow:hidden;border-radius:4px;min-width:0}
+.photo-backdrop img {width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.photo-backdrop figcaption {position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(16,37,74,.88) 90%);color:#fff;padding:32px 16px 12px;font-size:.86rem;font-weight:650;line-height:1.35;pointer-events:none}
+.talk-backdrop img {object-position:50% 33%}
+.image-learning {padding:0;overflow:hidden;display:flex;flex-direction:column}
+.learning-photo {border-radius:0}
+.learning-photo img {aspect-ratio:16/9}
+.teaching-photo img {object-position:50% 24%}
+.listening-photo img {object-position:50% 15%}
+.learning-copy {padding:24px 26px}
+.landscape-gallery {display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.landscape-gallery .photo-backdrop img {aspect-ratio:16/8.5}
+.group-photo img {object-position:50% 5%}
+.cohort-photo img {object-position:50% 45%}
+@media(max-width:820px){
+ .compact-home-hero .hero-grid {grid-template-columns:1fr 1fr;gap:22px}
+ .compact-home-hero h1 {font-size:clamp(2.4rem,5vw,3.1rem)}
+}
+@media(max-width:680px){
+ .compact-home-hero {padding:24px 0 28px}
+ .compact-home-hero .hero-grid {grid-template-columns:1fr;gap:20px}
+ .compact-home-hero h1 {font-size:clamp(2.7rem,9vw,3.25rem);margin-bottom:12px}
+ .compact-home-hero .hero-copy .lead {font-size:1.05rem}
+ .compact-home-hero .actions .button {flex:0 1 auto;padding-inline:14px;font-size:.88rem}
+ .landscape-hero img {aspect-ratio:16/9;object-position:50% 52%}
+ .landscape-hero figcaption {font-size:.78rem;padding:10px 12px}
+ .guided-start {padding-top:34px}
+ .learning-copy {padding:22px}
+}
+@media(max-width:360px){.compact-home-hero .actions .button{flex:1 1 100%}.compact-home-hero h1{font-size:2.4rem}}

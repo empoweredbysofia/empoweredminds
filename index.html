@@ -12,36 +12,34 @@
 <meta property="og:image" content="https://www.empoweredmindsbysofia.co.uk/assets/university-speaking.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="funnel.css?v=20261226-2">
+<link rel="stylesheet" href="funnel.css?v=20261226-3">
 <link rel="stylesheet" href="navigation.css?v=20260903-2">
-<script src="navigation.js?v=20261226-2" defer></script>
-<script src="start.js?v=20261226-2" defer></script>
+<script src="navigation.js?v=20261226-3" defer></script>
+<script src="start.js?v=20261226-3" defer></script>
 <noscript><style>body>header.fallback{display:block!important;padding:14px 0}.fallback nav{display:flex;flex-wrap:wrap;gap:14px}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="fallback"><nav class="wrap" aria-label="Main navigation"><a href="index.html">EmpowerED Minds by Sofia</a><a href="#start-here">Start here</a><a href="one-to-one.html">Talk to Sofia</a><a href="#letters">Letters</a><a href="#sessions">Sessions</a><a href="about.html">About Sofia</a></nav></header>
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero compact-home-hero" aria-labelledby="hero-title">
  <div class="wrap hero-grid">
   <div class="hero-copy">
    <span class="eyebrow">Emotional education with Sofia Iqbal</span>
    <h1 id="hero-title">Understand yourself.<br><em>Navigate life differently.</em></h1>
-   <p class="lead">For the moments when life, caring for others, work or your own emotions feel difficult to navigate.</p>
-   <p>Understand yourself, reconnect with what matters and find a way forward that feels right for you.</p>
-   <div class="actions"><a class="button" href="one-to-one.html">Talk to Sofia</a><a class="button secondary" href="#start-here">Find what could help me</a></div>
-   <p class="note">Private conversations, physical monthly letters and emotional education sessions.</p>
+   <p class="lead">Emotional education for the moments when life, caring for others, work or your own emotions feel difficult to navigate.</p>
+   <div class="actions"><a class="button" href="#start-here">Find what could help me</a><a class="button secondary" href="one-to-one.html">Talk to Sofia</a></div>
   </div>
-  <figure class="hero-figure"><img src="assets/university-speaking.webp" alt="Sofia Iqbal in conversation with Theo Paphitis and other participants at the University of Derby" width="1024" height="1024" fetchpriority="high"><figcaption><strong>Sofia Iqbal at the University of Derby</strong><span>In conversation with Theo Paphitis and other participants.</span></figcaption></figure>
+  <figure class="hero-figure landscape-hero"><img src="assets/university-speaking.webp" alt="Sofia Iqbal in conversation with Theo Paphitis and other participants at the University of Derby" width="1024" height="1024" fetchpriority="high"><figcaption><strong>Sofia Iqbal at the University of Derby</strong><span>In conversation with Theo Paphitis and other participants.</span></figcaption></figure>
  </div>
 </section>
 
-<section class="paper" id="start-here" aria-labelledby="finder-title">
+<section class="paper guided-start" id="start-here" aria-labelledby="finder-title">
  <div class="wrap">
   <div class="section-head">
    <span class="eyebrow">Start where you are</span>
    <h2 id="finder-title">What could help you today?</h2>
-   <p>Maybe one of these feels familiar. Choose anything that resonates, then decide how you would like to explore it. There is no right or wrong answer.</p>
+   <p>Start with what feels familiar, then choose the kind of conversation or learning that might be useful to you.</p>
   </div>
   <form id="find-path" class="finder-grid" aria-label="Find a helpful next step">
    <div class="finder-side">
@@ -61,37 +59,44 @@
       <label class="choice-chip"><input type="checkbox" name="feeling" value="career"><span>Balancing caring and career</span></label>
       <label class="choice-chip"><input type="checkbox" name="feeling" value="change"><span>Starting a new chapter</span></label>
       <label class="choice-chip"><input type="checkbox" name="feeling" value="growth"><span>Personal growth or understanding myself</span></label>
+      <label class="choice-chip"><input type="checkbox" name="feeling" value="other" id="feeling-other" aria-controls="other-feeling-field"><span>Something else</span></label>
+     </div>
+     <div class="other-feeling-field" id="other-feeling-field" hidden>
+      <label for="other-feeling">What else feels relevant? <span class="field-hint">(Optional)</span></label>
+      <input id="other-feeling" type="text" maxlength="90" placeholder="A word or short phrase" autocomplete="off" aria-describedby="other-hint">
+      <p class="field-hint" id="other-hint">You do not need to share any personal details.</p>
      </div>
     </fieldset>
     <div class="finder-location">
      <label for="finder-region">Where are you based? <span class="field-hint">(Optional)</span></label>
-     <select id="finder-region" name="region">
+     <p class="field-hint" id="region-hint">This helps us share relevant in-person opportunities and connect with you locally, if that's something you would like. You can choose to share your area when requesting updates.</p>
+     <select id="finder-region" name="region" aria-describedby="region-hint finder-privacy">
       <option value="">Select a location</option><option value="derby">Derby or Derbyshire</option><option value="uk">Elsewhere in the UK</option><option value="international">Outside the UK</option><option value="unspecified">Prefer not to say</option>
      </select>
+     <p class="note privacy-note" id="finder-privacy">Your choices stay on this page. Nothing you select or type is saved or sent. This is a starting point, not an assessment.</p>
     </div>
    </div>
    <div class="finder-side">
     <fieldset class="finder-field">
-     <legend>What would feel helpful today?</legend>
+     <legend>How would you like to explore this?</legend>
+     <p class="field-hint">Choose the next step that feels right for you.</p>
      <div class="help-options">
-      <label class="help-option"><input type="radio" name="help" value="talk"><span><strong>Talk it through with Sofia</strong><small>Private time to explore a challenge or decision.</small></span></label>
-      <label class="help-option"><input type="radio" name="help" value="letters"><span><strong>Something for me to reflect on</strong><small>Personal learning at my own pace, delivered by post.</small></span></label>
-      <label class="help-option"><input type="radio" name="help" value="sessions"><span><strong>Learn about a particular topic</strong><small>Free sessions or a focused online masterclass.</small></span></label>
-      <label class="help-option"><input type="radio" name="help" value="unsure" checked><span><strong>I'm not sure yet</strong><small>Start gently, without making a commitment.</small></span></label>
+      <label class="help-option"><input type="radio" name="help" value="talk"><span><strong>Talk it through privately</strong><small>Explore what is on your mind with Sofia.</small></span></label>
+      <label class="help-option"><input type="radio" name="help" value="letters"><span><strong>Make time for myself at home</strong><small>Personal reflection through monthly printed letters.</small></span></label>
+      <label class="help-option"><input type="radio" name="help" value="sessions"><span><strong>Learn about a topic that matters to me</strong><small>Discover free sessions or a focused masterclass.</small></span></label>
+      <label class="help-option"><input type="radio" name="help" value="unsure"><span><strong>I'm not sure yet</strong><small>Start gently, without making a commitment.</small></span></label>
      </div>
     </fieldset>
-    <div class="finder-result" aria-live="polite">
-     <span class="result-label">A possible next step</span>
-     <h3 id="route-title">Start with a free session.</h3>
-     <p id="route-description">Get to know Sofia's approach to emotional education before deciding whether you want to go deeper.</p>
+    <div class="finder-result finder-result-initial" id="finder-result" aria-live="polite">
+     <span class="result-label" id="result-label">Your next step</span>
+     <h3 id="route-title">It's okay to start where you are.</h3>
+     <p id="route-description">Choose how you would like to explore what feels familiar. We'll show you a way to start, without needing to commit.</p>
      <p id="route-topic" class="result-topic" hidden></p>
      <p id="route-location-note" class="note" hidden></p>
-     <a id="local-link" class="link" href="https://www.sparkandspectrum.org.uk/programmes.html#empowered-minds-circle" hidden>Explore separate local CIC community sessions.</a>
-     <div class="actions"><a class="button" id="route-link" href="updates.html?interest=free">Get free session updates</a></div>
+     <div class="actions" id="route-actions" hidden><a class="button" id="route-link" href="updates.html?interest=free">Get free session updates</a></div>
     </div>
    </div>
   </form>
-  <p class="note privacy-note">Your choices are only used on this page to suggest an option. Nothing you select is saved or sent. This is not an assessment.</p>
   <noscript><p class="note">You can also explore the three ways to work with Sofia below without using the guided tool.</p></noscript>
  </div>
 </section>
@@ -107,20 +112,20 @@
    <div class="actions"><a class="button" href="one-to-one.html">Request a conversation</a></div>
    <p class="note">A reflective, educational conversation. Arrangement and payment are confirmed directly with Sofia. Not counselling, clinical advice or formal SEND casework.</p>
   </div>
-  <figure class="photo-frame conversation-photo"><img src="assets/home-sofia-laptop.webp" alt="Sofia Iqbal working thoughtfully on her laptop" width="1080" height="1920" loading="lazy" decoding="async"><figcaption>Space for a private, individual conversation.</figcaption></figure>
+  <figure class="photo-backdrop talk-backdrop"><img src="assets/home-sofia-laptop.webp" alt="Sofia Iqbal working thoughtfully on her laptop" width="1080" height="1920" loading="lazy" decoding="async"><figcaption>A little space for your own questions and next steps.</figcaption></figure>
  </div>
 </section>
 
 <section class="stone" id="letters" aria-labelledby="letters-title">
  <div class="wrap split">
   <div class="split-copy">
-   <span class="eyebrow">A monthly postal subscription · In development</span>
+   <span class="eyebrow">Monthly emotional education by post</span>
    <h2 id="letters-title">Letters from Sofia.</h2>
    <p class="lead">A little time to come back to yourself, delivered straight to your door.</p>
    <p>One meaningful emotional education theme every month, a personal letter, questions to reflect on and a practical exercise. Read it in your own time and keep it to return to.</p>
    <ul class="detail-list"><li>A physical letter, not an email newsletter</li><li>Guided reflection and a takeaway reminder</li><li>No group membership or live attendance required</li></ul>
-   <div class="actions"><a class="button" href="updates.html?interest=letters">Get launch updates</a></div>
-   <p class="note">Price, postage and launch date will be confirmed before you subscribe. No payment is taken now.</p>
+   <div class="actions"><a class="button" href="updates.html?interest=letters">Join the first-edition list</a></div>
+   <p class="note">Be among the first to hear when subscriptions open. Price and delivery details will be confirmed before payment.</p>
   </div>
   <figure class="letter-preview">
    <div class="letter-visual" aria-hidden="true">
@@ -141,8 +146,8 @@
    <p>Learn through free introductory EmpowerED Minds sessions and paid online masterclasses. Choose the topics you want to hear about, without signing up for multiple things.</p>
   </div>
   <div class="learning-split">
-   <div class="learning-card" id="free-sessions"><span class="eyebrow">Free sessions</span><h3>Experience emotional education.</h3><p>Start with an introductory session. Explore an idea, take away something practical and get to know Sofia's approach.</p></div>
-   <div class="learning-card" id="masterclasses"><span class="eyebrow">Paid masterclasses</span><h3>Go deeper into one topic.</h3><p>Focused learning experiences on topics that resonate with women, parents, carers and people navigating change.</p></div>
+   <article class="learning-card image-learning" id="free-sessions"><figure class="photo-backdrop learning-photo teaching-photo"><img src="assets/facilitation-1.webp" alt="Sofia standing beside a presentation screen, facilitating a learning session" width="1242" height="2208" loading="lazy" decoding="async"><figcaption>Emotional education in practice</figcaption></figure><div class="learning-copy"><span class="eyebrow">Free sessions</span><h3>Experience emotional education.</h3><p>Start with an introductory session. Explore an idea, take away something practical and get to know Sofia's approach.</p></div></article>
+   <article class="learning-card image-learning" id="masterclasses"><figure class="photo-backdrop learning-photo listening-photo"><img src="assets/group-session-1.webp" alt="Sofia listening during a facilitated group conversation" width="1290" height="2293" loading="lazy" decoding="async"><figcaption>Making space for reflection</figcaption></figure><div class="learning-copy"><span class="eyebrow">Paid masterclasses</span><h3>Go deeper into one topic.</h3><p>Focused learning experiences on topics that resonate with women, parents, carers and people navigating change.</p></div></article>
   </div>
   <div class="topic-list" aria-label="Planned learning topics">
    <h3>Topics we explore</h3>
@@ -156,7 +161,6 @@
    </ul>
   </div>
   <div class="session-action"><div><p><strong>Interested in what comes next?</strong></p><p class="note">Dates, formats and any booking fees will be announced before booking.</p></div><a class="button" href="updates.html?interest=sessions">Get session updates</a></div>
-  <p class="note">For free local community Circle sessions delivered independently by Spark &amp; Spectrum CIC, <a class="link" href="https://www.sparkandspectrum.org.uk/programmes.html#empowered-minds-circle">visit their programme page</a>.</p>
  </div>
 </section>
 
@@ -169,9 +173,9 @@
    <p>My work brings together scientific curiosity, emotional education, lived experience and real-world learning with women, parents, young people and professionals. I believe understanding always comes before change.</p>
    <div class="actions"><a class="button secondary" href="about.html">More about Sofia and her work</a></div>
   </div>
-  <div class="photo-pair">
-   <figure><img src="assets/group-session-1.webp" alt="Sofia listening during a group conversation" width="1290" height="2293" loading="lazy" decoding="async"><figcaption>Creating space for conversation</figcaption></figure>
-   <figure><img src="assets/group-session-2.webp" alt="Sofia working with participants seated around a table" width="864" height="1536" loading="lazy" decoding="async"><figcaption>Facilitating shared learning</figcaption></figure>
+  <div class="landscape-gallery">
+   <figure class="photo-backdrop group-photo"><img src="assets/group-session-2.webp" alt="Sofia working with participants seated around a table" width="864" height="1536" loading="lazy" decoding="async"><figcaption>Facilitating shared learning</figcaption></figure>
+   <figure class="photo-backdrop cohort-photo"><img src="assets/sofia-teaching-cohort.jpg" alt="Sofia teaching a group of adults beside a presentation screen" width="525" height="720" loading="lazy" decoding="async"><figcaption>Supporting learning in real settings</figcaption></figure>
   </div>
  </div>
 </section>
@@ -182,6 +186,6 @@
  </div>
 </section>
 </main>
-<footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand">EmpowerED Minds by Sofia</div><p>Understanding always comes before change.</p></div><div class="footer-links"><a href="#start-here">Start here</a><a href="one-to-one.html">Talk to Sofia</a><a href="updates.html">Get updates</a><a href="about.html">About Sofia</a><a href="schools.html">For schools</a><a href="programmes.html">Programmes</a><a href="mailto:empoweredbysofia@gmail.com">Email Sofia</a></div><div class="footer-credit">© 2026 EmpowerED Minds by Sofia. Independent emotional education. Community programmes delivered through partner organisations are identified separately.</div></div></footer>
+<footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand">EmpowerED Minds by Sofia</div><p>Understanding always comes before change.</p></div><div class="footer-links"><a href="#start-here">Start here</a><a href="one-to-one.html">Talk to Sofia</a><a href="updates.html">Get updates</a><a href="about.html">About Sofia</a><a href="schools.html">For schools</a><a href="programmes.html">Programmes</a><a href="mailto:empoweredbysofia@gmail.com">Email Sofia</a></div><div class="footer-credit">© 2026 EmpowerED Minds by Sofia. Independent emotional education.</div></div></footer>
 </body>
 </html>
