@@ -362,3 +362,99 @@
 @media (min-width:571px) and (max-width:680px) {
  .card-visual {height:100%;min-height:150px;aspect-ratio:auto}
 }
+
+/* Reviews: a warm stone/rose band links the navy hero to the lighter content.
+   The photo is framed independently rather than being stretched across a short banner. */
+.landing-hero-photo::after {
+ background:
+  linear-gradient(0deg,rgba(16,37,74,.78) 0%,rgba(16,37,74,.12) 18%,transparent 34%),
+  linear-gradient(90deg,#10254a 0%,rgba(16,37,74,.98) 14%,rgba(16,37,74,.92) 32%,rgba(16,37,74,.65) 43%,rgba(16,37,74,.16) 54%,transparent 64%);
+}
+.feedback-banner {
+ display:block;
+ overflow:hidden;
+ border-top:2px solid #d8ad8a;
+ background:linear-gradient(180deg,#ebd8cd 0%,#f2e5dc 100%);
+ color:var(--navy);
+}
+.feedback-banner::after {display:none}
+.feedback-content {
+ width:min(1360px,calc(100% - 72px));
+ display:grid;
+ grid-template-columns:clamp(210px,19vw,260px) minmax(0,1fr);
+ gap:clamp(25px,3.8vw,56px);
+ align-items:center;
+ min-height:0;
+ padding-block:23px;
+}
+.feedback-photo {
+ position:relative;
+ inset:auto;
+ margin:0;
+ width:100%;
+ height:auto;
+ aspect-ratio:6/7;
+ overflow:hidden;
+ border-radius:5px;
+ background:#e1cbbf;
+ box-shadow:0 5px 16px #10254a12;
+}
+.feedback-photo img {
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:50% 36%;
+}
+.feedback-copy {
+ width:100%;
+ max-width:none;
+ min-width:0;
+}
+.feedback-copy h2 {color:var(--burgundy);font-size:clamp(2rem,3vw,2.8rem);margin-bottom:19px}
+.feedback-quotes {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,42px)}
+.feedback-quotes blockquote {border-left:2px solid #a94f23;padding:4px 0 4px 16px}
+.feedback-quotes p {color:var(--navy);font-size:clamp(1.09rem,1.55vw,1.37rem);line-height:1.45}
+.feedback-quotes cite {color:var(--burgundy);font-size:.82rem;margin-top:12px}
+.feedback-credit {color:#5f4c4a;font-size:.75rem;margin-top:18px;max-width:680px}
+.feedback-credit a {color:var(--burgundy)}
+/* Preserve a little more of Sofia's surroundings in the other teaching photos. */
+.card-visual {aspect-ratio:3/2}
+.card-visual .sessions-image {object-position:50% 26%}
+.mini-photo img {aspect-ratio:1/1}
+.mini-photo:nth-child(3) img {object-position:50% 34%}
+
+@media (min-width:821px) and (max-width:1100px) {
+ .feedback-content {width:calc(100% - 48px)}
+}
+@media (max-width:820px) {
+ .landing-hero-photo::after {background:linear-gradient(90deg,#10254a86 0%,#10254a32 28%,transparent 53%)}
+ .feedback-content {
+  width:calc(100% - 40px);
+  grid-template-columns:minmax(155px,30%) minmax(0,1fr);
+  gap:22px;
+  padding-block:24px;
+ }
+ .feedback-copy h2 {margin-bottom:14px}
+ .feedback-quotes {grid-template-columns:1fr;gap:15px}
+ .feedback-quotes p {font-size:1.12rem}
+ .feedback-credit {margin-top:13px}
+}
+@media (max-width:570px) {
+ .feedback-content {
+  width:calc(100% - 32px);
+  grid-template-columns:1fr;
+  justify-items:start;
+  gap:16px;
+  padding-block:24px;
+ }
+ .feedback-copy {grid-row:1}
+ .feedback-copy h2 {font-size:2rem}
+ .feedback-photo {width:min(100%,246px);justify-self:center;aspect-ratio:6/7}
+ .feedback-quotes blockquote {padding-left:12px}
+ .card-visual {height:100%;min-height:150px;aspect-ratio:auto}
+ .mini-photo img {aspect-ratio:3/4}
+}
+@media (min-width:571px) and (max-width:680px) {
+ .card-visual {height:100%;min-height:150px;aspect-ratio:auto}
+}
