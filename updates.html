@@ -2,33 +2,36 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get Updates | EmpowerED Minds by Sofia</title>
+<title>Your Next Step | EmpowerED Minds by Sofia</title>
 <meta name="description" content="One place to request updates about free EmpowerED Minds sessions, paid masterclasses and Letters from Sofia. Choose the topics that interest you.">
 <meta name="theme-color" content="#10254A"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="funnel.css?v=20261226-3"><link rel="stylesheet" href="navigation.css?v=20260903-2">
-<script src="navigation.js?v=20261226-4" defer></script><script src="start.js?v=20261226-4" defer></script>
+<link rel="stylesheet" href="funnel.css?v=20261226-5"><link rel="stylesheet" href="navigation.css?v=20260903-2">
+<script src="navigation.js?v=20261226-4" defer></script><script src="start.js?v=20261226-5" defer></script>
 <noscript><style>body>header.fallback{display:block!important;padding:14px 0}.fallback nav{display:flex;flex-wrap:wrap;gap:14px}#updates-form{display:none}</style></noscript>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="fallback"><nav class="wrap" aria-label="Main navigation"><a href="index.html">Home</a><a href="one-to-one.html">Talk to Sofia</a><a href="letters.html">Letters</a><a href="sessions.html">Sessions</a><a href="about.html">About Sofia</a></nav></header>
 <main id="main">
-<section class="simple-hero"><div class="wrap update-wrap">
- <span class="eyebrow">One place to stay informed</span>
- <h1>What would you like to hear about?</h1>
- <p class="lead">One request, with no payment and no ongoing commitment. Select the updates and learning topics you want Sofia to share with you.</p>
+<section class="simple-hero request-hero"><div class="wrap update-wrap">
+ <span class="eyebrow">Your next step</span>
+ <h1 id="request-title">What would you like to explore?</h1>
+ <p class="lead" id="request-intro">Make one request, even if you’re interested in several things.</p>
+ <div class="request-steps" aria-label="How your request works"><span>1. Choose what you want</span><span>2. Review your request</span><span>3. Send it to Sofia</span></div>
 </div></section>
 <section class="paper" style="padding-top:32px"><div class="wrap update-wrap">
- <form class="update-form" id="updates-form" aria-label="Prepare an update request">
+ <form class="update-form" id="updates-form" aria-label="Prepare a request to Sofia">
   <fieldset>
-   <legend>What are you interested in?</legend>
-   <p class="field-hint">Choose at least one.</p>
+   <legend>What would you like to request?</legend>
+   <p class="field-hint">Choose one or more.</p>
    <div class="help-options">
+    <label class="help-option"><input type="checkbox" name="offer" value="Private conversation"><span><strong>Talk to Sofia · 45 minutes · £49</strong><small>Request an online appointment; you’ll agree a time and payment directly.</small></span></label>
     <label class="help-option"><input type="checkbox" name="offer" value="Free sessions"><span><strong>Free EmpowerED Minds sessions</strong><small>Find out when the next introductory session is available.</small></span></label>
     <label class="help-option"><input type="checkbox" name="offer" value="Paid masterclasses"><span><strong>Paid online masterclasses</strong><small>Dates, topics and booking details when announced.</small></span></label>
-    <label class="help-option"><input type="checkbox" name="offer" value="Letters from Sofia"><span><strong>Letters from Sofia</strong><small>First-edition details for the monthly physical letters.</small></span></label>
+    <label class="help-option"><input type="checkbox" name="offer" value="Letters from Sofia"><span><strong>Letters from Sofia</strong><small>Details of the first printed letter, subscription price and delivery.</small></span></label>
    </div>
   </fieldset>
-  <fieldset>
+  <div class="form-field conversation-preference" id="conversation-preference" hidden><label for="conversation-time">When generally works for you? <span class="field-hint">(Optional)</span></label><input type="text" id="conversation-time" maxlength="120" placeholder="E.g. weekday mornings or Friday afternoons"><p class="field-hint">Sofia will suggest available times; this does not reserve an appointment.</p></div>
+  <fieldset id="learning-topics">
    <legend>Which learning topics interest you? <span class="field-hint">(Optional)</span></legend>
    <p class="field-hint">You can choose more than one, or leave this blank.</p>
    <div class="chip-grid">
@@ -40,21 +43,25 @@
     <label class="choice-chip"><input type="checkbox" name="topic" value="SEND parent wellbeing"><span>SEND parent wellbeing</span></label>
     <label class="choice-chip"><input type="checkbox" name="topic" value="Neurodiversity and self-understanding"><span>Neurodiversity &amp; self-understanding</span></label>
     <label class="choice-chip"><input type="checkbox" name="topic" value="Life transitions and new chapters"><span>Life transitions &amp; new chapters</span></label>
+    <label class="choice-chip"><input type="checkbox" name="topic" value="Business leadership and emotional intelligence"><span>Business &amp; emotional intelligence</span></label>
+    <label class="choice-chip"><input type="checkbox" name="topic" value="Relationships and communication"><span>Relationships &amp; communication</span></label>
    </div>
   </fieldset>
   <div class="form-field"><label for="update-region">Where are you based? <span class="field-hint">(Optional)</span></label><p class="field-hint">This helps Sofia share relevant in-person opportunities if you'd like to connect locally. You can leave it blank.</p><select id="update-region"><option value="">Select a location</option><option>Derby or Derbyshire</option><option>Elsewhere in the UK</option><option>Outside the UK</option><option value="">Prefer not to say</option></select><label class="help-option in-person-option"><input type="checkbox" id="in-person-interest"><span><strong>I'd also like to hear about in-person opportunities.</strong><small>If something is available in my area.</small></span></label><div id="update-town-field" class="other-feeling-field" hidden><label for="update-town">Town or city <span class="field-hint">(Optional)</span></label><input id="update-town" maxlength="80" placeholder="Town or city, not an address" autocomplete="address-level2"></div></div>
-  <p class="note">Nothing is sent until you review and send the email yourself. Please do not include health details or other sensitive personal information in this request.</p>
-  <div class="actions"><button class="button" type="submit">Prepare my update request</button></div>
+  <div class="form-field"><label for="request-name">Your first name <span class="field-hint">(Optional)</span></label><input id="request-name" type="text" maxlength="80" autocomplete="given-name" placeholder="First name"></div>
+  <p class="note">This prepares a message for you to send. Please do not include health details or other sensitive personal information. No payment or confirmed booking is made here.</p>
+  <div class="actions"><button class="button" type="submit">Review my request</button></div>
   <p id="update-message" class="form-message" role="alert" hidden></p>
   <div id="request-panel" class="request-panel" hidden>
-   <h3 tabindex="-1">Your request is ready.</h3><p>Review your choices below. Then open your email app and send the request to Sofia. If an email app is not configured, copy the message and send it to <strong>empoweredbysofia@gmail.com</strong>.</p>
+   <h3 tabindex="-1">Your request is ready to send.</h3><p><strong>It hasn’t been sent yet.</strong> Review the message below, then choose how to send it to <strong>empoweredbysofia@gmail.com</strong>.</p>
    <label for="request-draft" class="field-hint">Your prepared message</label><textarea class="request-draft" id="request-draft" readonly></textarea>
-   <div class="actions"><a class="button" id="send-update" href="mailto:empoweredbysofia@gmail.com?subject=EmpowerED%20Minds%20updates">Open email and send request</a><button type="button" class="button secondary" id="copy-update">Copy message</button></div>
+   <div class="actions request-send-actions"><a class="button" id="send-update" href="mailto:empoweredbysofia@gmail.com?subject=EmpowerED%20Minds%20request">Open email app</a><button type="button" class="button secondary" id="copy-update">Copy message</button></div>
+   <p class="note">No email app? Copy the message, open your usual webmail, paste it into a new email and send. <a id="open-gmail" class="link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=empoweredbysofia%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail</a> · <a id="open-outlook" class="link" href="https://outlook.live.com/mail/0/deeplink/compose?to=empoweredbysofia%40gmail.com" target="_blank" rel="noopener noreferrer">Open Outlook</a>.</p>
    <p class="note" id="copy-feedback" role="status"></p>
   </div>
  </form>
  <noscript><div class="learning-card"><h3>Request updates by email</h3><p>Tell Sofia whether you want to hear about free sessions, masterclasses or Letters from Sofia, along with any topics you would like to learn about.</p><div class="actions"><a class="button" href="mailto:empoweredbysofia@gmail.com?subject=EmpowerED%20Minds%20updates">Email Sofia</a></div></div></noscript>
- <p class="note">This is an email interest request, not an automatic mailing-list subscription. You can ask Sofia at any time to stop receiving the requested updates.</p>
+ <p class="note">Sofia replies directly to appointment requests and shares the updates you choose. You can ask her to stop sending updates at any time.</p>
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand">EmpowerED Minds by Sofia</div><p>Understanding always comes before change.</p></div><div class="footer-links"><a href="index.html#start-here">Start here</a><a href="one-to-one.html">Talk to Sofia</a><a href="about.html">About Sofia</a></div><div class="footer-credit">© 2026 EmpowerED Minds by Sofia.</div></div></footer>

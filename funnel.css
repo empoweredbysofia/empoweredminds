@@ -278,3 +278,16 @@ section {padding:clamp(55px,7vw,96px) 0}
  .learning-copy {padding:22px}
 }
 @media(max-width:360px){.compact-home-hero .actions .button{flex:1 1 100%}.compact-home-hero h1{font-size:2.4rem}}
+
+/* A single, transparent next-action page for appointment and learning enquiries. */
+.request-hero {padding:32px 0 25px}
+.request-hero h1 {font-size:clamp(2.5rem,4.5vw,3.7rem);margin-bottom:12px}
+.request-steps {display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:17px;color:var(--navy);font-size:.84rem;font-weight:bold}
+.request-steps span:not(:last-child)::after {content:" →";margin-left:8px;color:var(--rust)}
+#conversation-preference[hidden],#learning-topics[hidden] {display:none!important}
+#conversation-time,#request-name {display:block;width:100%;min-height:46px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 12px;color:var(--navy);font:inherit}
+#conversation-time:focus-visible,#request-name:focus-visible {outline:3px solid var(--rust);outline-offset:3px}
+.conversation-preference .field-hint {margin-top:6px}
+.request-panel h3 {line-height:1.15}
+.request-send-actions {gap:10px}
+@media(max-width:680px){.request-steps {font-size:.75rem;gap:5px 8px}.request-steps span:not(:last-child)::after {margin-left:3px}}
