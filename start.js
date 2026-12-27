@@ -12,14 +12,18 @@
   const emotions={overwhelm:'overwhelmed',isolation:'lonely or isolated',worry:'worried or afraid',anger:'angry or frustrated',guilt:'guilty',grief:'sad or grieving',exhaustion:'emotionally exhausted',confidence:'low confidence',survival:'in survival mode',confused:'confused or lost',lowmood:'low mood',disconnected:'feeling disconnected',overthinking:'constantly overthinking',triggered:'easily triggered',numb:'emotionally numb',misunderstood:'feeling misunderstood',shame:'ashamed or not good enough',identity:'loss of identity',stuck:'stuck or uncertain',growth:'curious and ready to grow'};
   const situations={parenting:'parenting and connection',send:'SEND parenting and caring',disability:'ADHD, neurodivergence or disability',career:'balancing caring and career',business:'work, business and leadership',relationships:'relationships and communication',wellbeing:'personal wellbeing',change:'life changes and loss'};
   const themeRules=[
-   {area:['send','disability'],feeling:['grief','identity','change'],title:'The Grief No One Prepares You For',why:'When expectations change, there can be a lot to make sense of alongside the practical realities of disability and caring. A starting point is exploring that experience without judging yourself.',question:'What has changed for me, and what do I wish others understood?'},
-   {area:['send','disability','career'],feeling:['overwhelm','exhaustion','guilt','anger','survival','lowmood','numb'],title:'When Being Strong Becomes Exhausting',why:'Caring, advocating and keeping life moving can take a great deal of emotional energy. Explore what capacity means for you, not just the people you care for.',question:'What am I carrying that others may not see?'},
+   {area:['send'],feeling:['grief','identity'],title:'The Grief No One Prepares You For',why:'When expectations change, there can be a lot to make sense of alongside the practical realities of disability and caring. A starting point is exploring that experience without judging yourself.',question:'What has changed for me, and what do I wish others understood?'},
+   {area:['send','career'],feeling:['overwhelm','exhaustion','guilt','anger','survival','lowmood','numb'],title:'When Being Strong Becomes Exhausting',why:'Caring, advocating and keeping life moving can take a great deal of emotional energy. Explore what capacity means for you, not just the people you care for.',question:'What am I carrying that others may not see?'},
    {area:['parenting'],feeling:['overwhelm','anger','guilt','worry','exhaustion','survival','triggered'],title:'Know Yourself, Connect With Your Children',why:'Parenting can bring up our own emotions and patterns. Exploring what happens before we respond can help us think about the kind of connection we want to build.',question:'What am I feeling in the moments when it is hardest to respond the way I want?'},
    {area:['business','career'],feeling:['worry','confidence','stuck','shame','overwhelm','confused','overthinking'],title:'The Emotional Intelligence Behind How We Lead',why:'Work, decisions and relationships can feel different when we notice the emotions shaping them. Explore how self-awareness, confidence and boundaries show up in your working life.',question:'What feeling tends to show up when I make a difficult decision or speak up?'},
    {area:['relationships'],feeling:['guilt','shame','anger','isolation','worry','disconnected','misunderstood','triggered'],title:'Understanding Yourself in the Way You Connect',why:'Relationships can bring our needs, expectations and emotional patterns into focus. Explore how you communicate, set boundaries and understand what matters to you.',question:'What do I find difficult to express in the relationships that matter to me?'},
    {area:['change'],feeling:['grief','identity','worry','stuck','confused','lowmood'],title:'Finding Yourself Through Change',why:'When life changes, it can feel unfamiliar to work out who you are and what matters now. Explore changing expectations and what you need in this chapter.',question:'What part of my life or identity am I learning to relate to differently?'},
+   {area:['disability'],feeling:['grief','identity','shame','confidence'],title:'Understanding Yourself Beyond Expectations',why:'Explore what identity, confidence and changing expectations mean to you alongside neurodivergence or disability.',question:'What would I like to understand about myself without judging how I do things?'},
+   {area:['disability'],feeling:['survival','exhaustion','overwhelm','lowmood','numb'],title:'Understanding Your Emotional Capacity',why:'Explore your own emotional needs, demands and experiences alongside neurodivergence or disability.',question:'What takes up my emotional energy, and what helps me feel more like myself?'},
+   {area:['disability'],feeling:['disconnected','isolation','misunderstood'],title:'Finding Connection Without Losing Yourself',why:'Make space to reflect on connection and how neurodivergence or disability fits into your sense of self.',question:'Where do I feel most understood and able to be myself?'},
+   {area:['disability'],title:'Understanding Yourself Alongside Neurodivergence or Disability',why:'Explore how emotional capacity, identity and your lived experiences intersect.',question:'What would I like to understand about the way I experience everyday life?'},
    {area:['parenting'],title:'Know Yourself, Connect With Your Children',why:'Explore how emotional self-awareness can inform the connection you want to build with your children.',question:'What would I like to understand about the way I respond as a parent?'},
-   {area:['send','disability'],title:'Understanding Yourself Alongside Disability and Caring',why:'Explore how lived experience, emotional capacity and changing expectations intersect with the practical realities of disability and caring.',question:'Where do my own emotional needs fit alongside everything I manage?'},
+   {area:['send'],title:'Understanding Yourself Alongside Disability and Caring',why:'Explore how lived experience, emotional capacity and changing expectations intersect with the practical realities of disability and caring.',question:'Where do my own emotional needs fit alongside everything I manage?'},
    {area:['business','career'],title:'The Emotional Intelligence Behind How We Lead',why:'Explore the link between emotional awareness, communication and decisions at work and in business.',question:'What would I like to handle differently in my working life?'},
    {area:['relationships'],title:'Understanding Yourself in the Way You Connect',why:'Explore the ways feelings, expectations and communication shape connection with others.',question:'What would I like to express more clearly?'},
    {area:['change'],title:'Finding Yourself Through Change',why:'Make space to explore changing expectations, identity and what matters as you move into a new chapter.',question:'What feels different about this chapter of my life?'},
@@ -34,24 +38,58 @@
   ];
   const fallbackTheme={title:'Understanding the Patterns You Keep Repeating',why:'Emotional education can be a chance to notice what matters to you and explore how feelings shape everyday life, without needing to have everything figured out.',question:'What would I most like to understand about myself right now?'};
   const readSelected=()=>[...finder.querySelectorAll('input[name="feeling"]:checked')].map(el=>el.value);
+  // Build a combined reflection when visitors choose more than one life area,
+  // without treating emotional choices as a diagnosis or assuming a caring role.
+  const areaPhrases={parenting:'parenting',send:'SEND parenting or caring',disability:'neurodivergence or disability',career:'balancing caring and career',business:'work and business',relationships:'relationships',wellbeing:'personal wellbeing',change:'life changes and loss'};
+  const feelingPhrases={overwhelm:'overwhelm',isolation:'loneliness or isolation',worry:'worry or fear',anger:'anger or frustration',guilt:'guilt',grief:'sadness or grief',exhaustion:'emotional exhaustion',confidence:'low confidence',survival:'living in survival mode',confused:'feeling confused or lost',lowmood:'low mood',disconnected:'feeling disconnected',overthinking:'overthinking',triggered:'feeling easily triggered',numb:'emotional numbness',misunderstood:'feeling misunderstood',shame:'shame or feeling not good enough',identity:'loss of identity',stuck:'feeling stuck or uncertain',growth:'a desire to grow'};
+  const joinWords=items=>items.length<=1?(items[0]||''):items.slice(0,-1).join(', ')+(items.length>2?', and ':' and ')+items.at(-1);
   const chooseTheme=values=>{
-   const selected=new Set(values);
-   return themeRules.find(rule=>(!rule.area||rule.area.some(x=>selected.has(x)))&&(!rule.feeling||rule.feeling.some(x=>selected.has(x))))||fallbackTheme;
+   const selected=new Set(values),areas=Object.keys(areaPhrases).filter(key=>selected.has(key)),feelings=Object.keys(feelingPhrases).filter(key=>selected.has(key));
+   const feelingsText=joinWords(feelings.slice(0,3).map(key=>feelingPhrases[key]));
+   const areasText=joinWords(areas.slice(0,3).map(key=>areaPhrases[key]));
+   const includesWork=selected.has('business')||selected.has('career');
+   const includesCaring=selected.has('send')||selected.has('parenting')||selected.has('career');
+   if(areas.length>1){
+    let combined;
+    if(selected.has('disability')&&includesWork&&!includesCaring){
+     combined={title:selected.has('disconnected')?'Feeling Connected to Yourself in Life and Work':'Understanding Yourself in Life and Work',question:'Where in my life or work do I feel most able to be myself?'};
+    }else if(includesCaring&&includesWork){
+     combined={title:'Making Space for Yourself While Caring and Working',question:'What do I need for myself alongside the responsibilities I hold?'};
+    }else if(selected.has('parenting')&&selected.has('relationships')){
+     combined={title:'Emotional Awareness and Connection in Family Life',question:'What happens inside me when connection feels difficult?'};
+    }else if(selected.has('change')){
+     combined={title:'Finding Yourself Through Changing Circumstances',question:'What matters to me as I navigate this chapter of my life?'};
+    }else{
+     combined={title:'Understanding Yourself Across the Different Areas of Your Life',question:'Where would greater understanding of myself make a difference?'};
+    }
+    // Mention the actual selections rather than attributing feelings to them.
+    const moreFeelings=feelings.length>3?' and other feelings':'',moreAreas=areas.length>3?' and other areas of your life':'';
+    return {...combined,why:feelings.length?'You’ve identified '+feelingsText+moreFeelings+', alongside '+areasText+moreAreas+'. We can explore how these experiences connect and what matters most to you.':'You highlighted '+areasText+moreAreas+'. We can explore how these parts of your life connect and what you would like to understand.'};
+   }
+   const rule=themeRules.find(rule=>(!rule.area||rule.area.some(x=>selected.has(x)))&&(!rule.feeling||rule.feeling.some(x=>selected.has(x))))||fallbackTheme;
+   // If a broad area-only theme matched, still acknowledge the visitor's actual feelings.
+   if(areas.length&&feelings.length&&!rule.feeling){
+    return {...rule,why:'You highlighted '+feelingsText+' alongside '+areasText+'. '+rule.why};
+   }
+   return rule;
   };
-  const title=document.getElementById('route-title'),description=document.getElementById('route-description'),link=document.getElementById('route-link'),topic=document.getElementById('route-topic'),actions=document.getElementById('route-actions'),list=document.getElementById('route-list'),other=document.getElementById('feeling-other'),otherField=document.getElementById('other-feeling-field'),otherInput=document.getElementById('other-feeling'),themeTitle=document.getElementById('route-theme-title'),themeDescription=document.getElementById('route-theme-description'),reflection=document.getElementById('route-reflection'),alternativeBox=document.getElementById('route-alternatives'),alternativeList=document.getElementById('route-alternative-list'),routeOptionsTitle=document.getElementById('route-options-title'),heroCount=document.getElementById('hero-selection-count');
+  const title=document.getElementById('route-title'),link=document.getElementById('route-link'),topic=document.getElementById('route-topic'),choicesSummary=document.getElementById('route-choices'),actions=document.getElementById('route-actions'),other=document.getElementById('feeling-other'),otherField=document.getElementById('other-feeling-field'),otherInput=document.getElementById('other-feeling'),themeDescription=document.getElementById('route-theme-description'),reflection=document.getElementById('route-reflection'),alternativeBox=document.getElementById('route-alternatives'),alternativeList=document.getElementById('route-alternative-list'),heroCount=document.getElementById('hero-selection-count');
   const dialog=document.getElementById('start-here'),context=document.getElementById('step2-context');
   const panels=[...dialog.querySelectorAll('[data-finder-step]')],dots=[...dialog.querySelectorAll('[data-step-dot]')];
   const heroChips=[...document.querySelectorAll('[data-feeling-shortcut]')];
   let lastTrigger=null;
   const showStep=step=>{
-   if(step===3){render();alternativeBox.open=false}
+   dialog.dataset.currentStep=String(step);
+   actions.hidden=step!==3;
+   document.getElementById('finder-title').textContent=step===3?'Your next step':'What could help you today?';
+   if(step===3){render();alternativeBox.open=false;choicesSummary.open=false}
    panels.forEach(el=>el.hidden=Number(el.dataset.finderStep)!==step);
    dots.forEach(el=>{
     const n=Number(el.dataset.stepDot);el.classList.toggle('active',n===step);el.classList.toggle('complete',n<step);
     if(n===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
    });
    const heading=document.getElementById(['','step1-title','step2-title','route-title'][step]);
-   dialog.scrollTop=0;heading?.focus({preventScroll:true});
+   dialog.scrollTop=0;finder.scrollTop=0;heading?.focus({preventScroll:true});
   };
   const syncHero=()=>{
    heroChips.forEach(button=>{
@@ -100,21 +138,12 @@
    if(other.checked)areaLabels.push(otherText||'another life situation');
    context.textContent=feelings.length?'You’ve selected '+(feelings.length===1?'one feeling':feelings.length+' feelings')+'. Choose any areas of life that feel connected, or leave this blank.':'Choose any areas of life you would like to explore, or leave this blank.';
    const theme=chooseTheme(values);
-   themeTitle.textContent=theme.title;themeDescription.textContent=theme.why;reflection.textContent=theme.question;
+   title.textContent=theme.title;themeDescription.textContent=theme.why;reflection.textContent=theme.question;
    const selected=[...feelings,...areaLabels];
-   topic.hidden=!selected.length;
-   topic.textContent=selected.length?'Your choices: '+selected.slice(0,4).join(' · ')+(selected.length>4?' · and more':''):'';
-   list.replaceChildren();alternativeList.replaceChildren();
-   title.textContent='Your suggested next step';
-   description.textContent='Here is something you may want to explore. You don’t need to have all the answers before a conversation.';
-   routeOptionsTitle.textContent='Let’s explore this together';
-   actions.hidden=false;
-   const route=routes.talk,card=document.createElement('article'),h=document.createElement('h4'),p=document.createElement('p'),expect=document.createElement('p'),a=document.createElement('a');
-   card.className='route-choice primary-route';h.textContent=route.title;p.textContent=route.description;expect.className='route-expect';expect.textContent=route.expect;
-   a.className='link';a.href=route.details;a.textContent='See what to expect →';
-   card.append(h,p,expect,a);list.append(card);
+   choicesSummary.hidden=!selected.length;
+   topic.textContent=selected.join(' · ');
+   alternativeList.replaceChildren();
    link.href='updates.html?interest=talk';
-   link.textContent=route.action;
    const alternatives=['letters','free','masterclasses'];
    alternativeBox.hidden=false;
    alternatives.forEach(key=>{
