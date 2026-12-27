@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Next Step | EmpowerED Minds by Sofia</title>
-<meta name="description" content="One place to request updates about free EmpowerED Minds sessions, paid masterclasses and Letters from Sofia. Choose the topics that interest you.">
+<meta name="description" content="Request a private one-to-one conversation with Sofia or find out about future emotional education sessions and letters.">
 <meta name="theme-color" content="#10254A"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="funnel.css?v=20261226-5"><link rel="stylesheet" href="navigation.css?v=20260903-2">
-<script src="navigation.js?v=20261226-4" defer></script><script src="start.js?v=20261226-5" defer></script>
+<script src="navigation.js?v=20261227-1" defer></script><script src="start.js?v=20261227-1" defer></script>
+<style>#request-offers[hidden],#request-location[hidden]{display:none!important}</style>
 <noscript><style>body>header.fallback{display:block!important;padding:14px 0}.fallback nav{display:flex;flex-wrap:wrap;gap:14px}#updates-form{display:none}</style></noscript>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -16,16 +17,16 @@
  <span class="eyebrow">Your next step</span>
  <h1 id="request-title">What would you like to explore?</h1>
  <p class="lead" id="request-intro">Make one request, even if you’re interested in several things.</p>
- <div class="request-steps" aria-label="How your request works"><span>1. Choose what you want</span><span>2. Review your request</span><span>3. Send it to Sofia</span></div>
+ <div class="request-steps" id="request-steps" aria-label="How your request works"><span>1. Choose what you want</span><span>2. Review your request</span><span>3. Send it to Sofia</span></div>
 </div></section>
 <section class="paper" style="padding-top:32px"><div class="wrap update-wrap">
  <form class="update-form" id="updates-form" aria-label="Prepare a request to Sofia">
-  <fieldset>
+  <fieldset id="request-offers">
    <legend>What would you like to request?</legend>
    <p class="field-hint">Choose one or more.</p>
    <div class="help-options">
     <label class="help-option"><input type="checkbox" name="offer" value="Private conversation"><span><strong>Talk to Sofia · 45 minutes · £49</strong><small>Request an online appointment; you’ll agree a time and payment directly.</small></span></label>
-    <label class="help-option"><input type="checkbox" name="offer" value="Free sessions"><span><strong>Free EmpowerED Minds sessions</strong><small>Find out when the next introductory session is available.</small></span></label>
+    <label class="help-option"><input type="checkbox" name="offer" value="Free sessions"><span><strong>Free EmpowerED Minds sessions</strong><small>Hear when the next introductory session is announced.</small></span></label>
     <label class="help-option"><input type="checkbox" name="offer" value="Paid masterclasses"><span><strong>Paid online masterclasses</strong><small>Dates, topics and booking details when announced.</small></span></label>
     <label class="help-option"><input type="checkbox" name="offer" value="Letters from Sofia"><span><strong>Letters from Sofia</strong><small>Details of the first printed letter, subscription price and delivery.</small></span></label>
    </div>
@@ -47,7 +48,7 @@
     <label class="choice-chip"><input type="checkbox" name="topic" value="Relationships and communication"><span>Relationships &amp; communication</span></label>
    </div>
   </fieldset>
-  <div class="form-field"><label for="update-region">Where are you based? <span class="field-hint">(Optional)</span></label><p class="field-hint">This helps Sofia share relevant in-person opportunities if you'd like to connect locally. You can leave it blank.</p><select id="update-region"><option value="">Select a location</option><option>Derby or Derbyshire</option><option>Elsewhere in the UK</option><option>Outside the UK</option><option value="">Prefer not to say</option></select><label class="help-option in-person-option"><input type="checkbox" id="in-person-interest"><span><strong>I'd also like to hear about in-person opportunities.</strong><small>If something is available in my area.</small></span></label><div id="update-town-field" class="other-feeling-field" hidden><label for="update-town">Town or city <span class="field-hint">(Optional)</span></label><input id="update-town" maxlength="80" placeholder="Town or city, not an address" autocomplete="address-level2"></div></div>
+  <div class="form-field" id="request-location"><label for="update-region">Where are you based? <span class="field-hint">(Optional)</span></label><p class="field-hint">This helps Sofia share relevant in-person opportunities if you'd like to connect locally. You can leave it blank.</p><select id="update-region"><option value="">Select a location</option><option>Derby or Derbyshire</option><option>Elsewhere in the UK</option><option>Outside the UK</option><option value="">Prefer not to say</option></select><label class="help-option in-person-option"><input type="checkbox" id="in-person-interest"><span><strong>I'd also like to hear about in-person opportunities.</strong><small>If something is available in my area.</small></span></label><div id="update-town-field" class="other-feeling-field" hidden><label for="update-town">Town or city <span class="field-hint">(Optional)</span></label><input id="update-town" maxlength="80" placeholder="Town or city, not an address" autocomplete="address-level2"></div></div>
   <div class="form-field"><label for="request-name">Your first name <span class="field-hint">(Optional)</span></label><input id="request-name" type="text" maxlength="80" autocomplete="given-name" placeholder="First name"></div>
   <p class="note">This prepares a message for you to send. Please do not include health details or other sensitive personal information. No payment or confirmed booking is made here.</p>
   <div class="actions"><button class="button" type="submit">Review my request</button></div>
