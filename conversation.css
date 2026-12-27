@@ -100,3 +100,9 @@
  .conversation-faq {padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.conversation-page *{scroll-behavior:auto!important}}
+
+/* Match the guide's distinct amber call-request button. */
+.conversation-page .paid-call-button {background:#e8ad72;color:#112546;border-color:#e8ad72;font-weight:750}
+.conversation-page .paid-call-button:hover {background:#f3c28f;color:#112546;border-color:#f3c28f}
+.conversation-page .paid-call-button:focus-visible {outline:3px solid #801f36;outline-offset:3px}
+.conversation-hero .paid-call-button:focus-visible {outline-color:#fff}

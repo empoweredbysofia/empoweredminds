@@ -13,10 +13,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="funnel.css?v=20261226-5">
-<link rel="stylesheet" href="home.css?v=20261227-5">
+<link rel="stylesheet" href="home.css?v=20261227-6">
 <link rel="stylesheet" href="navigation.css?v=20260903-2">
 <script src="navigation.js?v=20261227-1" defer></script>
-<script src="start.js?v=20261227-3" defer></script>
+<script src="start.js?v=20261227-4" defer></script>
 <noscript><style>body>header.fallback{display:block!important;padding:14px 0}.fallback nav{display:flex;flex-wrap:wrap;gap:14px}.home-guide-link{display:none!important}</style></noscript>
 </head>
 <body class="compact-landing">
@@ -96,7 +96,7 @@
     <p>A focused, private conversation built around you. Together, we can explore what’s going on beneath the way you feel, think or respond, and consider what could help you move forward.</p>
     <ul class="call-topics call-takeaways"><li>Understand what may be contributing to how you feel.</li><li>Explore a different perspective on your situation.</li><li>Identify a realistic next step that feels right for you.</li></ul>
     <p class="call-price"><strong>£49</strong><span>45 minutes · Online · No ongoing commitment</span></p>
-    <div class="call-feature-actions"><a class="button" href="updates.html?interest=talk">Request a call with Sofia <span aria-hidden="true">→</span></a><a class="link" href="one-to-one.html">What to expect</a></div>
+    <div class="call-feature-actions"><a class="button paid-call-button" href="updates.html?interest=talk">Request my call <span aria-hidden="true">→</span></a><a class="link" href="one-to-one.html">What to expect</a></div>
     <p class="call-note">Bring anything from emotional overwhelm, disability and parenting to grief, relationships, work or business. No preparation needed. Sofia will confirm availability and payment details directly.</p>
    </div>
   </article>
@@ -189,28 +189,40 @@
      <p id="route-theme-description"></p>
     </div>
     <div class="result-call">
-     <h4>Talk it through with Sofia.</h4>
-     <p>Use the conversation to explore what may be behind these feelings, consider a different perspective and identify a next step that feels right for you.</p>
-     <a class="link" href="one-to-one.html">What to expect from a call</a>
+     <h4>Talk to Sofia.</h4>
+     <p>Make time for yourself. Together, we can work towards:</p>
+     <ul class="result-benefits">
+      <li>Understanding what’s contributing to how you feel.</li>
+      <li>Seeing your situation from a different perspective.</li>
+      <li>Finding a manageable next step.</li>
+     </ul>
+     <details class="result-disclosure" id="route-call-details">
+      <summary>What happens during my call?</summary>
+      <p>We'll start with what's on your mind, explore your experience together and consider what feels manageable next. No preparation is needed. This is an educational conversation, not therapy, counselling or formal advice.</p>
+     </details>
     </div>
-    <div class="result-reflection"><strong>A moment for reflection</strong><p id="route-reflection"></p></div>
-    <details id="route-choices" class="route-alternatives choice-summary" hidden><summary>Your choices</summary><p id="route-topic" class="result-topic"></p></details>
-    <details id="route-alternatives" class="route-alternatives"><summary>Not ready for a call? Explore future options</summary><div id="route-alternative-list" class="route-alternative-list"></div></details>
-    <p class="note" id="route-note">This guide is for reflection, not diagnosis. A call is optional and is educational, not therapy or counselling. Your reflections remain private.</p>
+    <details class="result-disclosure" id="route-reflection-details">
+     <summary>A moment for reflection</summary>
+     <p id="route-reflection"></p>
+    </details>
+    <details id="route-choices" class="result-disclosure choice-summary" hidden><summary>Your choices</summary><p id="route-topic" class="result-topic"></p></details>
+    <details id="route-alternatives" class="result-disclosure"><summary>Not ready for a call? Explore future options</summary><div id="route-alternative-list" class="route-alternative-list"></div></details>
+    <p class="note" id="route-note">Your reflections stay private. This is a suggested topic, not an assessment.</p>
    </div>
-   <div class="wizard-actions"><button type="button" class="button secondary" data-finder-back="2">Change my answers</button><button type="button" class="button secondary" data-finder-close>Close</button></div>
+   <div class="wizard-actions result-edit-actions"><button type="button" class="button secondary" data-finder-back="2">Change my answers</button><button type="button" class="button secondary" data-finder-close>Close</button></div>
   </div>
  </form>
  <div id="route-actions" class="result-action-bar" hidden>
-  <p><strong>45 minutes online · £49</strong><span>No ongoing commitment · Time confirmed by Sofia</span></p>
-  <a class="button" id="route-link" href="updates.html?interest=talk">Request a call with Sofia <span aria-hidden="true">→</span></a>
+  <p class="result-price"><strong>£49</strong><span>45 minutes · Private online call</span></p>
+  <a class="button paid-call-button" id="route-link" href="updates.html?interest=talk">Request my call <span aria-hidden="true">→</span></a>
+  <p class="result-reassurance">No ongoing commitment. Sofia confirms your time and payment details.</p>
  </div>
 </dialog>
 </main>
 <footer class="site-footer landing-footer"><div class="wrap footer-grid"><div><div class="footer-brand">EmpowerED Minds by Sofia</div><p>Understanding always comes before change.</p></div><div class="footer-links"><a class="footer-start" href="updates.html?interest=talk">Request a call</a><a class="home-guide-link" href="#start-here" data-open-finder>Find my next step</a><a href="letters.html">Letters</a><a href="sessions.html">Sessions</a><a href="about.html">About Sofia</a><a href="contact.html">Enquire</a></div><div class="footer-credit">© 2026 EmpowerED Minds by Sofia.</div></div></footer>
 <aside class="mobile-call-bar" id="mobile-call-bar" aria-label="Talk to Sofia" hidden>
  <div class="mobile-call-label"><strong>Talk to Sofia</strong><span>45 minutes online · £49</span></div>
- <a href="one-to-one.html">View call details <span aria-hidden="true">→</span></a>
+ <a href="updates.html?interest=talk">Request my call <span aria-hidden="true">→</span></a>
 </aside>
 </body>
 </html>

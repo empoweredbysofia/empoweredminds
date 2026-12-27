@@ -868,3 +868,53 @@
  .mobile-call-bar {padding-inline:10px;gap:7px}
  .mobile-call-bar a {font-size:.8rem;padding-inline:9px}
 }
+
+/* Reserve amber for the primary paid action; navy continues to mean explore/continue. */
+#route-actions .paid-call-button,.call-feature-copy .paid-call-button,.mobile-call-bar a {
+ background:#e8ad72;color:#112546;border-color:#e8ad72;font-weight:750;
+}
+#route-actions .paid-call-button:hover,.call-feature-copy .paid-call-button:hover,.mobile-call-bar a:hover {background:#f3c28f;border-color:#f3c28f;color:#112546}
+#route-actions .paid-call-button:focus-visible,.call-feature-copy .paid-call-button:focus-visible,.mobile-call-bar a:focus-visible {outline:3px solid #801f36;outline-offset:3px}
+.call-feature-copy .paid-call-button:focus-visible,.mobile-call-bar a:focus-visible {outline-color:#fff}
+
+/* Keep the decision screen short, with details immediately available without navigation. */
+#finder-result .result-theme {background:#f1e1d6;border-color:#dfcabe;border-left-color:#a64e24}
+#finder-result .result-theme h3 {font-size:clamp(1.45rem,3.4vw,1.85rem);margin-bottom:5px}
+#finder-result .result-theme>p:not(.theme-label) {line-height:1.42}
+.result-call {padding:13px 0 5px;border:0}
+.result-call h4 {font-size:1.4rem}
+.result-benefits {list-style:none;margin:9px 0 5px;padding:0;display:grid;gap:6px}
+.result-benefits li {position:relative;padding-left:22px;color:var(--navy);font-size:.91rem;line-height:1.38}
+.result-benefits li::before {content:"✓";position:absolute;left:1px;top:0;color:#801f36;font-weight:750}
+.result-disclosure {margin:0!important;border:0;border-top:1px solid #dcd1c5;background:transparent;border-radius:0}
+.result-disclosure summary {cursor:pointer;padding:11px 1px;color:var(--navy);font-size:.85rem;font-weight:700;line-height:1.4;min-height:44px}
+.result-disclosure[open] summary {color:var(--burgundy)}
+#finder-result .result-disclosure>p {font-size:.87rem;line-height:1.48;padding:0 3px 11px;margin:0;overflow-wrap:anywhere}
+#finder-result #route-reflection {font:400 1rem/1.4 Georgia,'Times New Roman',serif}
+#route-call-details {margin-top:9px!important}
+#finder-result #route-topic {padding:0 3px 11px!important}
+#route-note {font-size:.74rem;margin:4px 0 0;line-height:1.4}
+.result-edit-actions {margin-top:12px}
+.result-edit-actions .button {background:transparent;box-shadow:none;font-size:.82rem;min-height:44px}
+.result-action-bar {gap:5px;padding:10px 25px 13px}
+.result-action-bar .result-price {display:flex;gap:9px;justify-content:flex-start;align-items:center}
+.result-price strong {font:700 1.55rem/1.1 Georgia,'Times New Roman',serif;color:var(--navy)}
+.result-price span {font-size:.87rem;color:var(--navy);font-weight:650}
+#route-actions .paid-call-button {min-height:49px;font-size:1.02rem;line-height:1.25}
+.result-action-bar .result-reassurance {display:block;color:var(--muted);font-size:.72rem;line-height:1.35;text-align:center}
+@media(max-width:570px){
+ #finder-result .result-theme {padding:10px 12px}
+ #finder-result .result-theme h3 {font-size:1.39rem;line-height:1.16}
+ #finder-result .result-theme>p:not(.theme-label) {font-size:.86rem}
+ .result-call {padding-top:10px}
+ .result-call h4 {font-size:1.26rem}
+ .result-call p {font-size:.86rem}
+ .result-benefits {gap:5px;margin-top:7px}
+ .result-benefits li {font-size:.86rem;padding-left:20px}
+ .result-disclosure summary {padding:10px 1px;min-height:44px}
+ .result-action-bar {padding:8px 11px 10px}
+ .result-price strong {font-size:1.45rem}
+ .result-price span {font-size:.81rem}
+ #route-actions .paid-call-button {min-height:48px}
+ .result-action-bar .result-reassurance {font-size:.70rem}
+}
