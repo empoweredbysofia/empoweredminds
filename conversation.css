@@ -1,0 +1,102 @@
+/* Focused one-to-one offer: clear outcomes, one commercial action, existing brand palette. */
+.conversation-page section {padding-block:clamp(28px,4.5vw,60px)}
+.conversation-page .wrap {width:min(1180px,calc(100% - 56px))}
+.conversation-hero {background:var(--navy);color:#fff}
+.conversation-hero-grid {display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);align-items:center;gap:clamp(24px,5vw,72px)}
+.conversation-hero .eyebrow {color:#f4c39c;margin-bottom:9px}
+.conversation-hero h1 {color:#fff;font-size:clamp(3.2rem,6vw,5.2rem);margin-bottom:13px}
+.conversation-hero .conversation-lead {color:#fff;font:400 clamp(1.55rem,2.7vw,2.4rem)/1.22 Georgia,'Times New Roman',serif;margin-bottom:15px;letter-spacing:-.025em}
+.conversation-hero .conversation-lead em {color:#f2dac1;font-style:italic}
+.conversation-hero .hero-copy>p:not(.conversation-lead):not(.note) {color:#e9edf4;line-height:1.55;font-size:1.03rem}
+.conversation-hero .offer-price {border-top:1px solid #ffffff3d;padding-top:15px;margin-top:19px}
+.conversation-hero .offer-price strong {color:#f2dac1;font-size:2.55rem}
+.conversation-hero .offer-price span {font-size:.96rem;color:#fff}
+.conversation-hero .actions {margin-top:17px;gap:12px 18px}
+.conversation-hero .button {background:#f2dac1;border-color:#f2dac1;color:var(--navy);gap:14px}
+.conversation-hero .button:hover {background:#fff;border-color:#fff}
+.conversation-hero .link {color:#fff;font-size:.92rem}
+.conversation-hero .note {color:#dce5ef;font-size:.81rem;margin-top:10px}
+.conversation-photo {border:1px solid #ffffff2c}
+.conversation-photo img {aspect-ratio:4/4.5;object-fit:cover;object-position:50% 32%;height:auto}
+.conversation-photo figcaption {background:#1c345a;font-size:.78rem;padding:10px 13px}
+.conversation-page .section-head {margin-bottom:23px}
+.conversation-page h2 {font-size:clamp(2.1rem,4vw,3.05rem);line-height:1.12}
+.conversation-page .section-head h2 {margin-bottom:9px}
+.conversation-page .section-head p {font-size:1rem;line-height:1.55}
+.takeaway-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.takeaway {padding:21px 21px 22px;background:#f1e6da;border:1px solid #e2d1c4;border-top:3px solid var(--burgundy);border-radius:5px}
+.takeaway h3 {font-size:1.65rem;margin-bottom:7px}
+.takeaway p {font-size:.94rem;line-height:1.5}
+.conversation-method {display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:10px 30px;margin-top:25px;padding:22px 23px;background:var(--cream);border:1px solid var(--line);border-radius:5px}
+.conversation-method h3 {font-size:1.65rem;line-height:1.2}
+.conversation-method ol {list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.conversation-method li {font-size:.93rem;line-height:1.48;color:var(--ink);border-left:3px solid #c49675;padding-left:10px}
+.conversation-method li strong {color:var(--navy)}
+.conversation-method>p {grid-column:1/-1;font-size:.78rem;line-height:1.4;color:var(--muted)}
+.conversation-examples {background:#efe4d6}
+.question-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.question-grid article {background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:17px 18px}
+.question-grid h3 {font-size:1.28rem;line-height:1.22;margin-bottom:6px}
+.question-grid p {font-size:.92rem;line-height:1.48}
+.example-action {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+.example-action p {max-width:670px;font-size:.91rem}
+.example-action .button {flex-shrink:0}
+.conversation-why-grid {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,5vw,60px)}
+.conversation-why-grid figure {overflow:hidden;border-radius:5px;border:1px solid #ffffff25}
+.conversation-why-grid img {width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 44%}
+.conversation-why-grid figcaption {font-size:.78rem;padding:9px 12px;background:#1c345a;color:#f0f4fa}
+.conversation-why-grid h2 {margin-bottom:12px}
+.conversation-why-grid p {line-height:1.5;font-size:.98rem}
+.conversation-why-grid .conversation-credentials {color:#f2dac1;font-size:.88rem;font-weight:700;margin-top:13px}
+.conversation-why-grid .link {display:inline-block;margin-top:13px;font-size:.9rem}
+.conversation-book-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+.conversation-book .offer-price {margin-top:15px}
+.conversation-book .steps-list {margin:16px 0;gap:12px}
+.conversation-book .steps-list li {font-size:.94rem;line-height:1.5}
+.conversation-book .actions {margin-top:17px}
+.conversation-book .button {gap:14px}
+.conversation-faq {background:var(--cream);border:1px solid var(--line);border-radius:5px;padding:21px}
+.conversation-faq h3 {margin-bottom:9px;font-size:1.65rem}
+.conversation-faq details {border-top:1px solid var(--line)}
+.conversation-faq summary {font-size:.93rem;line-height:1.45;color:var(--navy);font-weight:700;cursor:pointer;padding:12px 0}
+.conversation-faq details p {font-size:.9rem;line-height:1.5;padding:0 0 13px}
+@media(max-width:820px){
+ .conversation-page .wrap {width:calc(100% - 36px)}
+ .conversation-hero-grid {gap:24px}
+ .takeaway-grid,.question-grid {gap:10px}
+ .takeaway,.question-grid article {padding:15px}
+ .conversation-why-grid {gap:22px}
+}
+@media(max-width:680px){
+ .conversation-page .wrap {width:calc(100% - 28px)}
+ .conversation-page section {padding-block:27px}
+ .conversation-hero-grid,.conversation-why-grid,.conversation-book-grid {grid-template-columns:1fr;gap:20px}
+ .conversation-hero h1 {font-size:3rem}
+ .conversation-hero .conversation-lead {font-size:1.45rem;line-height:1.23;margin-bottom:10px}
+ .conversation-hero .hero-copy>p:not(.conversation-lead):not(.note) {font-size:.95rem}
+ .conversation-hero .offer-price {margin-top:15px;padding-top:12px;gap:10px}
+ .conversation-hero .offer-price strong {font-size:2.2rem}
+ .conversation-hero .offer-price span {font-size:.88rem}
+ .conversation-actions {flex-direction:column;align-items:stretch}
+ .conversation-actions .button {width:100%;min-height:48px}
+ .conversation-actions .link {align-self:center;display:inline-flex;min-height:36px;align-items:center}
+ .conversation-photo {max-width:none}
+ .conversation-photo img {aspect-ratio:16/9;object-position:50% 31%}
+ .conversation-photo figcaption {font-size:.72rem}
+ .takeaway-grid {grid-template-columns:1fr;gap:9px}
+ .takeaway {padding:13px 14px;border-top-width:1px;border-left:3px solid var(--burgundy)}
+ .takeaway h3 {font-size:1.4rem}
+ .takeaway p {font-size:.91rem}
+ .conversation-method {grid-template-columns:1fr;padding:15px;gap:11px;margin-top:14px}
+ .conversation-method h3 {font-size:1.4rem}
+ .question-grid {grid-template-columns:1fr;gap:8px}
+ .question-grid article {padding:12px 14px}
+ .question-grid h3 {font-size:1.22rem}
+ .question-grid p {font-size:.88rem}
+ .example-action {align-items:stretch;flex-direction:column;gap:10px}
+ .example-action .button,.conversation-book .button {width:100%}
+ .conversation-why-grid figure {order:2}
+ .conversation-why-grid img {aspect-ratio:16/9}
+ .conversation-faq {padding:16px}
+}
+@media(prefers-reduced-motion:reduce){.conversation-page *{scroll-behavior:auto!important}}

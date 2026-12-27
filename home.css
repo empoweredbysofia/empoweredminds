@@ -811,3 +811,9 @@
  .result-action-bar p span {display:block;font-size:.71rem;margin-top:2px}
  #route-actions .button {font-size:.95rem;min-height:46px}
 }
+
+/* Give the conversation a clear purpose, without increasing the number of competing actions. */
+.call-takeaways {list-style:none;padding:0;gap:9px}
+.call-takeaways li {position:relative;padding-left:24px}
+.call-takeaways li::before {content:"✓";font-weight:bold;color:#f2bc96;position:absolute;left:0;top:0}
+.call-feature-copy .call-note {max-width:620px;line-height:1.5}
