@@ -9,7 +9,7 @@
    masterclasses:{title:'Learn with Sofia: masterclasses',description:'Hear about future learning topics, dates and prices.',details:'sessions.html#masterclasses'}
   };
   // Topic suggestions are illustrative educational themes, not an assessment or an availability promise.
-  const emotions={overwhelm:'overwhelmed',isolation:'lonely or isolated',worry:'worried or afraid',anger:'angry or frustrated',guilt:'guilty',grief:'sad or grieving',exhaustion:'emotionally exhausted',confidence:'low confidence',survival:'in survival mode',confused:'confused or lost',lowmood:'low mood',disconnected:'feeling disconnected',overthinking:'constantly overthinking',triggered:'easily triggered',numb:'emotionally numb',misunderstood:'feeling misunderstood',shame:'ashamed or not good enough',identity:'loss of identity',stuck:'stuck or uncertain',growth:'curious and ready to grow'};
+  const emotions={overwhelm:'overwhelmed',isolation:'lonely or isolated',worry:'worried or anxious',anger:'angry or frustrated',guilt:'guilty',grief:'sad or grieving',exhaustion:'emotionally exhausted',confidence:'low confidence',survival:'in survival mode',confused:'confused or lost',lowmood:'low mood',disconnected:'feeling disconnected',overthinking:'constantly overthinking',triggered:'easily triggered',numb:'emotionally numb',misunderstood:'feeling misunderstood',shame:'ashamed or not good enough',identity:'loss of identity',stuck:'stuck or uncertain',growth:'curious and ready to grow',unsure:'not sure how I feel'};
   const situations={parenting:'parenting and connection',send:'SEND parenting and caring',disability:'ADHD, neurodivergence or disability',career:'balancing caring and career',business:'work, business and leadership',relationships:'relationships and communication',wellbeing:'personal wellbeing',change:'life changes and loss'};
   const themeRules=[
    {area:['send'],feeling:['grief','identity'],title:'The Grief No One Prepares You For',why:'When expectations change, there can be a lot to make sense of alongside the practical realities of disability and caring. A starting point is exploring that experience without judging yourself.',question:'What has changed for me, and what do I wish others understood?'},
@@ -34,6 +34,7 @@
    {feeling:['grief'],title:'Making Space for Grief and Changing Expectations',why:'Explore the emotions that can accompany loss, change and expectations that have shifted.',question:'What do I wish I could acknowledge without having to explain it?'},
    {feeling:['worry','anger','overthinking','triggered'],title:'Understanding the Feelings Behind Our Reactions',why:'Explore how emotions, thoughts and expectations shape the way we respond to everyday situations.',question:'When this feeling shows up, what is usually happening around me?'},
    {feeling:['identity','confidence','shame'],title:'Who Are You Outside of What You Do for Others?',why:'Explore identity, self-worth and the expectations that shape how you see yourself.',question:'What do I value about myself that has nothing to do with what I achieve for others?'},
+   {feeling:['unsure'],title:'Making Sense of What You Feel',why:'You don’t need to have the right words for how you feel. We can start with what is happening in your life and explore what you would like to understand.',question:'What has been taking up space in my mind lately?'},
    {feeling:['stuck','growth','confused'],title:'Understanding the Patterns You Keep Repeating',why:'Take time to notice familiar emotional patterns and explore what you would like to understand or do differently.',question:'What pattern in my life would I like to understand better?'}
   ];
   const fallbackTheme={title:'Understanding the Patterns You Keep Repeating',why:'Emotional education can be a chance to notice what matters to you and explore how feelings shape everyday life, without needing to have everything figured out.',question:'What would I most like to understand about myself right now?'};
@@ -41,7 +42,7 @@
   // Build a combined reflection when visitors choose more than one life area,
   // without treating emotional choices as a diagnosis or assuming a caring role.
   const areaPhrases={parenting:'parenting',send:'SEND parenting or caring',disability:'neurodivergence or disability',career:'balancing caring and career',business:'work and business',relationships:'relationships',wellbeing:'personal wellbeing',change:'life changes and loss'};
-  const feelingPhrases={overwhelm:'overwhelm',isolation:'loneliness or isolation',worry:'worry or fear',anger:'anger or frustration',guilt:'guilt',grief:'sadness or grief',exhaustion:'emotional exhaustion',confidence:'low confidence',survival:'living in survival mode',confused:'feeling confused or lost',lowmood:'low mood',disconnected:'feeling disconnected',overthinking:'overthinking',triggered:'feeling easily triggered',numb:'emotional numbness',misunderstood:'feeling misunderstood',shame:'shame or feeling not good enough',identity:'loss of identity',stuck:'feeling stuck or uncertain',growth:'a desire to grow'};
+  const feelingPhrases={overwhelm:'overwhelm',isolation:'loneliness or isolation',worry:'worry or anxiety',anger:'anger or frustration',guilt:'guilt',grief:'sadness or grief',exhaustion:'emotional exhaustion',confidence:'low confidence',survival:'living in survival mode',confused:'feeling confused or lost',lowmood:'low mood',disconnected:'feeling disconnected',overthinking:'overthinking',triggered:'feeling easily triggered',numb:'emotional numbness',misunderstood:'feeling misunderstood',shame:'shame or feeling not good enough',identity:'loss of identity',stuck:'feeling stuck or uncertain',growth:'a desire to grow',unsure:'uncertainty about how you feel'};
   const joinWords=items=>items.length<=1?(items[0]||''):items.slice(0,-1).join(', ')+(items.length>2?', and ':' and ')+items.at(-1);
   const chooseTheme=values=>{
    const selected=new Set(values),areas=Object.keys(areaPhrases).filter(key=>selected.has(key)),feelings=Object.keys(feelingPhrases).filter(key=>selected.has(key));
@@ -97,7 +98,7 @@
     button.setAttribute('aria-pressed',String(Boolean(input?.checked)));
    });
    const count=readSelected().filter(key=>emotions[key]).length;
-   heroCount.textContent=count?count+' '+(count===1?'feeling':'feelings')+' selected':'You can select more than one.';
+   heroCount.textContent=count?count+' selected. You can choose more.':'';
   };
   heroChips.forEach(button=>button.addEventListener('click',()=>{
    const input=finder.querySelector('input[name="feeling"][value="'+button.dataset.feelingShortcut+'"]');
@@ -108,8 +109,7 @@
    lastTrigger=trigger||document.activeElement;
    render();
    if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
-   const hasFeelings=readSelected().some(key=>emotions[key]);
-   showStep(trigger?.hasAttribute('data-skip-feelings')||(trigger?.hasAttribute('data-hero-continue')&&hasFeelings)?2:1);
+   showStep(trigger?.hasAttribute('data-skip-feelings')||trigger?.hasAttribute('data-hero-continue')?2:1);
   };
   const close=()=>{if(typeof dialog.close==='function')dialog.close();else{dialog.removeAttribute('open');onClose()}};
   const onClose=()=>{
@@ -154,6 +154,20 @@
   finder.addEventListener('change',render);
   otherInput.addEventListener('input',render);finder.addEventListener('submit',event=>event.preventDefault());render();
   if(location.hash==='#start-here')open();
+ }
+ const callBar=document.getElementById('mobile-call-bar');
+ if(callBar){
+  const guide=document.querySelector('.hero-start');
+  const mobile=window.matchMedia('(max-width: 820px)');
+  const updateCallBar=()=>{
+   const visible=mobile.matches&&guide.getBoundingClientRect().bottom<=Math.max(0,document.querySelector('.em-site-header')?.getBoundingClientRect().bottom||0);
+   callBar.hidden=!visible;
+   document.body.classList.toggle('has-mobile-call-bar',visible);
+  };
+  window.addEventListener('scroll',updateCallBar,{passive:true});
+  window.addEventListener('resize',updateCallBar,{passive:true});
+  window.addEventListener('pageshow',updateCallBar);
+  updateCallBar();
  }
  const form=document.getElementById('updates-form');
  if(form){

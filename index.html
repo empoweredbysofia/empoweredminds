@@ -13,10 +13,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="funnel.css?v=20261226-5">
-<link rel="stylesheet" href="home.css?v=20261227-4">
+<link rel="stylesheet" href="home.css?v=20261227-5">
 <link rel="stylesheet" href="navigation.css?v=20260903-2">
 <script src="navigation.js?v=20261227-1" defer></script>
-<script src="start.js?v=20261227-2" defer></script>
+<script src="start.js?v=20261227-3" defer></script>
 <noscript><style>body>header.fallback{display:block!important;padding:14px 0}.fallback nav{display:flex;flex-wrap:wrap;gap:14px}.home-guide-link{display:none!important}</style></noscript>
 </head>
 <body class="compact-landing">
@@ -29,38 +29,43 @@
    <span class="eyebrow">Emotional education with Sofia Iqbal</span>
    <h1 id="hero-title">Emotions show up <em>everywhere.</em></h1>
    <p class="hero-tagline">Understand yourself. Navigate life differently.</p>
-   <p class="hero-message">In <strong>business, relationships, parenting and our personal wellbeing.</strong> IQ is only part of the story. <strong>Emotional intelligence</strong> helps us cope, connect, lead and navigate everyday life.</p>
-   <p class="hero-mobile-lead">In parenting, relationships, work and everyday life, emotional intelligence matters.</p>
+   <div class="hero-intro">
+    <img class="hero-intro-photo" src="assets/facilitation-1.webp" alt="Sofia Iqbal facilitating a learning session" width="1242" height="2208" decoding="async">
+    <div class="hero-intro-copy">
+     <p class="hero-name"><strong>I’m Sofia,</strong> an Emotional Capacity Educator.</p>
+     <p class="hero-message">I help you make sense of your emotions, understand your responses and navigate the complexities of <strong>parenting, relationships, neurodivergence, business and everyday life.</strong></p>
+    </div>
+   </div>
    <div class="hero-start home-guide-link" aria-labelledby="hero-start-title">
     <h2 id="hero-start-title">What could help you today?</h2>
-    <p class="hero-feeling-prompt"><strong>What feels familiar right now?</strong> <span>Choose as many or as few as you like.</span></p>
-    <div class="hero-chips" aria-label="Choose experiences that feel familiar">
+    <p class="hero-feeling-prompt"><strong>What’s been going on for you lately?</strong> <span>Select anything that feels familiar.</span></p>
+    <div class="hero-chips" role="group" aria-label="Choose one or more experiences that feel familiar">
      <button type="button" data-feeling-shortcut="overwhelm" aria-pressed="false">Overwhelmed</button>
      <button type="button" data-feeling-shortcut="survival" aria-pressed="false">In survival mode</button>
      <button type="button" data-feeling-shortcut="confidence" aria-pressed="false">Low confidence</button>
      <button type="button" data-feeling-shortcut="confused" aria-pressed="false">Confused or lost</button>
      <button type="button" data-feeling-shortcut="lowmood" aria-pressed="false">Low mood</button>
      <button type="button" data-feeling-shortcut="exhaustion" aria-pressed="false">Emotionally exhausted</button>
-     <button type="button" data-feeling-shortcut="grief" aria-pressed="false">Sad or grieving</button>
+     <button type="button" data-feeling-shortcut="anger" aria-pressed="false">Angry or frustrated</button>
      <button type="button" data-feeling-shortcut="isolation" aria-pressed="false">Lonely or isolated</button>
-     <button type="button" data-feeling-shortcut="worry" aria-pressed="false" class="more-on-mobile">Worried or afraid</button>
-     <button type="button" data-feeling-shortcut="anger" aria-pressed="false" class="more-on-mobile">Angry or frustrated</button>
-     <button type="button" data-feeling-shortcut="guilt" aria-pressed="false" class="more-on-mobile">Guilty</button>
-     <button type="button" data-feeling-shortcut="disconnected" aria-pressed="false" class="more-on-mobile">Feeling disconnected</button>
+     <button type="button" data-feeling-shortcut="grief" aria-pressed="false">Sad or grieving</button>
+     <button type="button" data-feeling-shortcut="identity" aria-pressed="false">I’ve lost myself</button>
+     <button type="button" data-feeling-shortcut="worry" aria-pressed="false">Worried or anxious</button>
+     <button type="button" data-feeling-shortcut="unsure" aria-pressed="false">I don’t know how I feel</button>
     </div>
-    <p class="hero-selection-count" id="hero-selection-count" aria-live="polite">You can select more than one.</p>
+    <p class="hero-selection-count" id="hero-selection-count" role="status" aria-live="polite"></p>
     <div class="hero-path-actions">
      <a class="hero-next" href="#start-here" data-open-finder data-hero-continue>Find my next step <span aria-hidden="true">→</span></a>
-     <div class="hero-more-actions"><a class="hero-all-topics" href="#start-here" data-open-finder>More feelings &amp; experiences</a><a class="hero-all-topics" href="#start-here" data-open-finder data-skip-feelings>Just exploring</a></div>
+     <div class="hero-more-actions"><a class="hero-all-topics" href="#start-here" data-open-finder>More feelings</a><a class="hero-all-topics" href="#start-here" data-open-finder data-skip-feelings>Skip for now</a></div>
     </div>
-    <small class="hero-privacy">About a minute · Your answers stay private on this page.</small>
-    <div class="hero-direct"><span>Already know you want to talk?</span> <a href="updates.html?interest=talk">Request a call with Sofia · £49</a></div>
+    <small class="hero-privacy">About a minute · No sign-up required. Your answers stay on this page.</small>
+    <div class="hero-direct"><a href="one-to-one.html">Prefer to talk to me? <strong>45 minutes · £49</strong> <span aria-hidden="true">→</span></a></div>
    </div>
    <figure class="landing-hero-photo">
   <img src="assets/university-speaking.webp" alt="Sofia Iqbal in conversation with Theo Paphitis and other participants at the University of Derby" width="1024" height="1024" fetchpriority="high">
   <figcaption>Sofia Iqbal in conversation with Theo Paphitis · University of Derby</figcaption>
  </figure>
-   <div class="hero-personal"><p><strong>I’m Sofia, a scientist turned entrepreneur and Emotional Capacity Educator.</strong> For over 11 years, I’ve navigated disability, neurodivergence, parenting and building businesses.</p><p>When I reached a point of living in survival mode, emotionally dysregulated and with very little capacity left, I began to notice a common thread across the challenges in my life: <strong>my emotions.</strong> Understanding my emotional capacity changed how I looked at everything. That realisation is at the heart of EmpowerED Minds.</p></div>
+   <div class="hero-personal"><p><strong>A scientist turned entrepreneur.</strong> For over 11 years, I’ve navigated disability, neurodivergence, parenting and building businesses.</p><p>When I reached a point of living in survival mode, emotionally dysregulated and with very little capacity left, I began to notice a common thread across the challenges in my life: <strong>my emotions.</strong> Understanding my emotional capacity changed how I looked at everything. That realisation is at the heart of EmpowerED Minds.</p><p>IQ is only part of the story. <strong>Emotional intelligence</strong> helps us cope, connect, lead and navigate everyday life.</p></div>
    <noscript><p><a class="plain-hero-link" href="#ways-to-start">Explore ways to start below</a></p></noscript>
   </div>
  </div>
@@ -123,12 +128,12 @@
  <form id="find-path" aria-label="Find a helpful next step">
   <div class="wizard-panel" data-finder-step="1">
    <fieldset class="finder-field">
-    <legend id="step1-title" tabindex="-1">What feels familiar right now?</legend>
+    <legend id="step1-title" tabindex="-1">What’s been going on for you lately?</legend>
     <p class="field-hint">Select as many or as few as you like. You don't need to have the right words.</p>
     <div class="chip-grid emotion-grid">
       <label class="choice-chip"><input type="checkbox" name="feeling" value="overwhelm"><span>Overwhelmed</span></label>
       <label class="choice-chip"><input type="checkbox" name="feeling" value="isolation"><span>Lonely or isolated</span></label>
-      <label class="choice-chip"><input type="checkbox" name="feeling" value="worry"><span>Worried or afraid</span></label>
+      <label class="choice-chip"><input type="checkbox" name="feeling" value="worry"><span>Worried or anxious</span></label>
       <label class="choice-chip"><input type="checkbox" name="feeling" value="anger"><span>Angry or frustrated</span></label>
       <label class="choice-chip"><input type="checkbox" name="feeling" value="guilt"><span>Guilty or people-pleasing</span></label>
       <label class="choice-chip"><input type="checkbox" name="feeling" value="grief"><span>Sad or grieving</span></label>
@@ -143,9 +148,10 @@
       <label class="choice-chip"><input type="checkbox" name="feeling" value="numb"><span>Emotionally numb</span></label>
       <label class="choice-chip"><input type="checkbox" name="feeling" value="misunderstood"><span>Feeling misunderstood</span></label>
       <label class="choice-chip"><input type="checkbox" name="feeling" value="shame"><span>Ashamed or not good enough</span></label>
-      <label class="choice-chip"><input type="checkbox" name="feeling" value="identity"><span>Loss of identity</span></label>
+      <label class="choice-chip"><input type="checkbox" name="feeling" value="identity"><span>I’ve lost myself</span></label>
       <label class="choice-chip"><input type="checkbox" name="feeling" value="stuck"><span>Stuck or uncertain</span></label>
       <label class="choice-chip"><input type="checkbox" name="feeling" value="growth"><span>Curious and ready to grow</span></label>
+      <label class="choice-chip"><input type="checkbox" name="feeling" value="unsure"><span>I don’t know how I feel</span></label>
     </div>
    </fieldset>
    <p class="note finder-private">Your answers are not sent or saved. You can continue without selecting anything.</p>
@@ -202,5 +208,9 @@
 </dialog>
 </main>
 <footer class="site-footer landing-footer"><div class="wrap footer-grid"><div><div class="footer-brand">EmpowerED Minds by Sofia</div><p>Understanding always comes before change.</p></div><div class="footer-links"><a class="footer-start" href="updates.html?interest=talk">Request a call</a><a class="home-guide-link" href="#start-here" data-open-finder>Find my next step</a><a href="letters.html">Letters</a><a href="sessions.html">Sessions</a><a href="about.html">About Sofia</a><a href="contact.html">Enquire</a></div><div class="footer-credit">© 2026 EmpowerED Minds by Sofia.</div></div></footer>
+<aside class="mobile-call-bar" id="mobile-call-bar" aria-label="Talk to Sofia" hidden>
+ <div class="mobile-call-label"><strong>Talk to Sofia</strong><span>45 minutes online · £49</span></div>
+ <a href="one-to-one.html">View call details <span aria-hidden="true">→</span></a>
+</aside>
 </body>
 </html>
