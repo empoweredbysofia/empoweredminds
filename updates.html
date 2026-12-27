@@ -5,8 +5,8 @@
 <title>Your Next Step | EmpowerED Minds by Sofia</title>
 <meta name="description" content="Request a private one-to-one conversation with Sofia or find out about future emotional education sessions and letters.">
 <meta name="theme-color" content="#10254A"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="funnel.css?v=20261226-5"><link rel="stylesheet" href="navigation.css?v=20260903-2">
-<script src="navigation.js?v=20261227-1" defer></script><script src="start.js?v=20261227-1" defer></script>
+<link rel="stylesheet" href="funnel.css?v=20261227-6"><link rel="stylesheet" href="navigation.css?v=20260903-2">
+<script src="navigation.js?v=20261227-1" defer></script><script src="start.js?v=20261227-5" defer></script>
 <style>#request-offers[hidden],#request-location[hidden]{display:none!important}</style>
 <noscript><style>body>header.fallback{display:block!important;padding:14px 0}.fallback nav{display:flex;flex-wrap:wrap;gap:14px}#updates-form{display:none}</style></noscript>
 </head><body>
@@ -15,12 +15,16 @@
 <main id="main">
 <section class="simple-hero request-hero"><div class="wrap update-wrap">
  <span class="eyebrow">Your next step</span>
- <h1 id="request-title">What would you like to explore?</h1>
- <p class="lead" id="request-intro">Make one request, even if you’re interested in several things.</p>
- <div class="request-steps" id="request-steps" aria-label="How your request works"><span>1. Choose what you want</span><span>2. Review your request</span><span>3. Send it to Sofia</span></div>
+ <h1 id="request-title">Get in touch with Sofia.</h1>
+ <p class="lead" id="request-intro">Request a private call or ask about future sessions and letters.</p>
+ <div class="request-steps" id="request-steps" hidden aria-label="How your request works"><span>1. Choose what you want</span><span>2. Review your request</span><span>3. Send it to Sofia</span></div>
 </div></section>
 <section class="paper" style="padding-top:32px"><div class="wrap update-wrap">
- <form class="update-form" id="updates-form" aria-label="Prepare a request to Sofia">
+ <aside class="request-email-backup" aria-label="Email Sofia directly">
+  <p><strong>Prefer to email, or having trouble with the form?</strong><br>Contact Sofia directly at <a id="request-email-backup" class="link" href="mailto:empoweredbysofia@gmail.com?subject=EmpowerED%20Minds%20%E2%80%93%20enquiry">empoweredbysofia@gmail.com</a>.</p>
+  <p class="field-hint">You can also open <a id="backup-gmail" class="link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=empoweredbysofia%40gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a> or <a id="backup-outlook" class="link" href="https://outlook.live.com/mail/0/deeplink/compose?to=empoweredbysofia%40gmail.com" target="_blank" rel="noopener noreferrer">Outlook</a>. No form needed.</p>
+ </aside>
+ <form class="update-form" id="updates-form" aria-label="Prepare a request to Sofia" hidden>
   <fieldset id="request-offers">
    <legend>What would you like to request?</legend>
    <p class="field-hint">Choose one or more.</p>
@@ -50,18 +54,19 @@
   </fieldset>
   <div class="form-field" id="request-location"><label for="update-region">Where are you based? <span class="field-hint">(Optional)</span></label><p class="field-hint">This helps Sofia share relevant in-person opportunities if you'd like to connect locally. You can leave it blank.</p><select id="update-region"><option value="">Select a location</option><option>Derby or Derbyshire</option><option>Elsewhere in the UK</option><option>Outside the UK</option><option value="">Prefer not to say</option></select><label class="help-option in-person-option"><input type="checkbox" id="in-person-interest"><span><strong>I'd also like to hear about in-person opportunities.</strong><small>If something is available in my area.</small></span></label><div id="update-town-field" class="other-feeling-field" hidden><label for="update-town">Town or city <span class="field-hint">(Optional)</span></label><input id="update-town" maxlength="80" placeholder="Town or city, not an address" autocomplete="address-level2"></div></div>
   <div class="form-field"><label for="request-name">Your first name <span class="field-hint">(Optional)</span></label><input id="request-name" type="text" maxlength="80" autocomplete="given-name" placeholder="First name"></div>
-  <p class="note">This prepares a message for you to send. Please do not include health details or other sensitive personal information. No payment or confirmed booking is made here.</p>
+  <div class="form-field"><label for="request-email">Email for replies <span class="field-hint">(Optional)</span></label><input id="request-email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="reply-email-hint"><p class="field-hint" id="reply-email-hint">Only needed if different from the address you’ll send from.</p></div>
+  <p class="note">This prepares a message for you to send. Your details are not sent until you send the email. Please do not include health details or other sensitive personal information. No payment or confirmed booking is made here.</p>
   <div class="actions"><button class="button" type="submit">Review my request</button></div>
   <p id="update-message" class="form-message" role="alert" hidden></p>
   <div id="request-panel" class="request-panel" hidden>
    <h3 tabindex="-1">Your request is ready to send.</h3><p><strong>It hasn’t been sent yet.</strong> Review the message below, then choose how to send it to <strong>empoweredbysofia@gmail.com</strong>.</p>
    <label for="request-draft" class="field-hint">Your prepared message</label><textarea class="request-draft" id="request-draft" readonly></textarea>
    <div class="actions request-send-actions"><a class="button" id="send-update" href="mailto:empoweredbysofia@gmail.com?subject=EmpowerED%20Minds%20request">Open email app</a><button type="button" class="button secondary" id="copy-update">Copy message</button></div>
-   <p class="note">No email app? Copy the message, open your usual webmail, paste it into a new email and send. <a id="open-gmail" class="link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=empoweredbysofia%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail</a> · <a id="open-outlook" class="link" href="https://outlook.live.com/mail/0/deeplink/compose?to=empoweredbysofia%40gmail.com" target="_blank" rel="noopener noreferrer">Open Outlook</a>.</p>
+   <p class="note">No email app? Open your prepared message in webmail and send it. Or copy it into any email service. <a id="open-gmail" class="link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=empoweredbysofia%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail</a> · <a id="open-outlook" class="link" href="https://outlook.live.com/mail/0/deeplink/compose?to=empoweredbysofia%40gmail.com" target="_blank" rel="noopener noreferrer">Open Outlook</a>.</p>
    <p class="note" id="copy-feedback" role="status"></p>
   </div>
  </form>
- <noscript><div class="learning-card"><h3>Request updates by email</h3><p>Tell Sofia whether you want to hear about free sessions, masterclasses or Letters from Sofia, along with any topics you would like to learn about.</p><div class="actions"><a class="button" href="mailto:empoweredbysofia@gmail.com?subject=EmpowerED%20Minds%20updates">Email Sofia</a></div></div></noscript>
+
  <p class="note">Sofia replies directly to appointment requests and shares the updates you choose. You can ask her to stop sending updates at any time.</p>
 </div></section>
 </main>

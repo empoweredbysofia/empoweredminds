@@ -164,7 +164,7 @@
   const choices=[...form.querySelectorAll('input[name="offer"]')];
   const selected=initial.flatMap(key=>key==='sessions'?['Free sessions','Paid masterclasses']:mapping[key]?[mapping[key]]:[]);
   choices.forEach(input=>input.checked=selected.includes(input.value));
-  const title=document.getElementById('request-title'),intro=document.getElementById('request-intro'),message=document.getElementById('update-message'),panel=document.getElementById('request-panel'),draft=document.getElementById('request-draft'),email=document.getElementById('send-update'),copy=document.getElementById('copy-update'),copyFeedback=document.getElementById('copy-feedback'),inPerson=document.getElementById('in-person-interest'),townField=document.getElementById('update-town-field'),town=document.getElementById('update-town'),learning=document.getElementById('learning-topics'),availability=document.getElementById('conversation-preference'),time=document.getElementById('conversation-time'),firstName=document.getElementById('request-name');
+  const title=document.getElementById('request-title'),intro=document.getElementById('request-intro'),message=document.getElementById('update-message'),panel=document.getElementById('request-panel'),draft=document.getElementById('request-draft'),email=document.getElementById('send-update'),copy=document.getElementById('copy-update'),copyFeedback=document.getElementById('copy-feedback'),inPerson=document.getElementById('in-person-interest'),townField=document.getElementById('update-town-field'),town=document.getElementById('update-town'),learning=document.getElementById('learning-topics'),availability=document.getElementById('conversation-preference'),time=document.getElementById('conversation-time'),firstName=document.getElementById('request-name'),replyEmail=document.getElementById('request-email');
   const directTalk=initial.length===1&&initial[0]==='talk';
   const offerField=document.getElementById('request-offers'),locationField=document.getElementById('request-location'),steps=document.getElementById('request-steps'),submitButton=form.querySelector('button[type="submit"]');
   const current=()=>choices.filter(input=>input.checked).map(input=>input.value);
@@ -172,6 +172,11 @@
    offerField.hidden=true;locationField.hidden=true;
    steps.innerHTML='<span>1. Tell Sofia when works for you</span><span>2. Review and send your request</span>';
    submitButton.textContent='Prepare my call request';
+   const subject='Talk to Sofia – appointment request';
+   const body="Hello Sofia,\n\nI'd like to request a private 45-minute online conversation (£49). Please let me know your availability.\n\nThank you.";
+   document.getElementById('request-email-backup').href='mailto:empoweredbysofia@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+   document.getElementById('backup-gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to=empoweredbysofia%40gmail.com&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+   document.getElementById('backup-outlook').href='https://outlook.live.com/mail/0/deeplink/compose?to=empoweredbysofia%40gmail.com&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   }
   const updateFields=()=>{
    const picked=current();
@@ -196,18 +201,19 @@
    const topics=learning.hidden?[]:[...form.querySelectorAll('input[name="topic"]:checked')].map(input=>input.value);
    const region=form.querySelector('#update-region').value;
    const townValue=inPerson.checked?town.value.trim():'';
-   const name=firstName.value.trim();
+   const name=firstName.value.trim(),replyTo=replyEmail.value.trim();
    const days=hasTalk?time.value.trim():'';
    const subject=hasTalk&&offers.length===1?'Talk to Sofia – appointment request':'EmpowerED Minds – my next steps';
-   const body=["Hello Sofia,","","I'd like to request the following:","- "+offers.join("\n- "),...(hasTalk?["","I understand the private online conversation costs £49 for 45 minutes. Please let me know your availability and how to confirm.",...(days?["My preferred days or times: "+days]:[])]:[]),...(topics.length?["","Learning topics I am interested in:","- "+topics.join("\n- ")]:[]),...(region?["","Where I am based: "+region]:[]),...(townValue?["Town or city: "+townValue]:[]),"","I understand this is a request, not a confirmed booking or paid subscription.","","Thank you!",...(name?[name]:[])].join("\n");
+   const body=["Hello Sofia,","","I'd like to request the following:","- "+offers.join("\n- "),...(hasTalk?["","I understand the private online conversation costs £49 for 45 minutes. Please let me know your availability and how to confirm.",...(days?["My preferred days or times: "+days]:[])]:[]),...(topics.length?["","Learning topics I am interested in:","- "+topics.join("\n- ")]:[]),...(region?["","Where I am based: "+region]:[]),...(townValue?["Town or city: "+townValue]:[]),"","I understand this is a request, not a confirmed booking or paid subscription.","","Thank you!",...(name?[name]:[]),...(replyTo?["","Email for replies: "+replyTo]:[])].join("\n");
    draft.value=body;email.href='mailto:empoweredbysofia@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-   document.getElementById('open-gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to=empoweredbysofia%40gmail.com&su='+encodeURIComponent(subject);
-   document.getElementById('open-outlook').href='https://outlook.live.com/mail/0/deeplink/compose?to=empoweredbysofia%40gmail.com&subject='+encodeURIComponent(subject);
+   document.getElementById('open-gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to=empoweredbysofia%40gmail.com&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+   document.getElementById('open-outlook').href='https://outlook.live.com/mail/0/deeplink/compose?to=empoweredbysofia%40gmail.com&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
    panel.hidden=false;copyFeedback.textContent='';panel.querySelector('h3').focus();
   });
   const clearDraft=()=>{panel.hidden=true;message.hidden=true;copyFeedback.textContent=''};
   form.addEventListener('change',()=>{updateFields();clearDraft()});
-  [town,time,firstName].forEach(input=>input.addEventListener('input',clearDraft));
+  [town,time,firstName,replyEmail].forEach(input=>input.addEventListener('input',clearDraft));
   copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft.value);copyFeedback.textContent='Message copied. Paste it into your email and send it to Sofia.'}catch{draft.focus();draft.select();copyFeedback.textContent='Select and copy the message from the box.'}});
+  form.hidden=false;steps.hidden=false;
  }
 })();

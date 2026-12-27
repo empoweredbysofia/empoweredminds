@@ -918,3 +918,7 @@
  #route-actions .paid-call-button {min-height:48px}
  .result-action-bar .result-reassurance {font-size:.70rem}
 }
+
+/* Secondary fallback never competes with the paid call button. */
+.result-action-bar .result-email{font-size:.79rem;line-height:1.4;text-align:center;margin:0;color:var(--muted)}
+.result-action-bar .result-email a{display:inline-block;padding:5px 0}
